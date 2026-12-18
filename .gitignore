@@ -58,6 +58,16 @@ temp/
 !RhineLabUI/src/assets/
 !RhineLabUI/src/assets/**
 !RhineLabUI/art/
-!RhineLabUI/art/**
+!RhineLabUI/art/*.png
 !RhineLabUI/wallpaper/
 !RhineLabUI/wallpaper/**
+
+# Generated assets from the embedded UI snapshot remain local only.
+RhineLabUI/docs/media/
+RhineLabUI/reference/clear-study/
+RhineLabUI/reference/internal-study/
+RhineLabUI/reference/model-precision/
+RhineLabUI/reference/model-study/
+RhineLabUI/reference/ring-study/
+RhineLabUI/reference/shell-study/
+RhineLabUI/verification/
