@@ -1,0 +1,79 @@
+{
+  "start": 5375,
+  "last": 5624,
+  "frames": 250,
+  "width": 1920,
+  "height": 1080,
+  "visible": [
+    5378,
+    5589
+  ],
+  "result": {
+    "full": {
+      "mean": 0.677921,
+      "max": 0.877134,
+      "peak_frame": 5472,
+      "visible_mean": 0.744877
+    },
+    "active": {
+      "mean": 0.999457,
+      "max": 1.500109,
+      "peak_frame": 5384,
+      "visible_mean": 1.104355
+    },
+    "sun": {
+      "mean": 1.099056,
+      "max": 1.410093,
+      "peak_frame": 5488,
+      "visible_mean": 1.196881
+    },
+    "tree": {
+      "mean": 1.945473,
+      "max": 3.97119,
+      "peak_frame": 5377,
+      "visible_mean": 2.158491
+    },
+    "ribbon": {
+      "mean": 1.267072,
+      "max": 1.931318,
+      "peak_frame": 5464,
+      "visible_mean": 1.391056
+    },
+    "field": {
+      "mean": 0.89137,
+      "max": 1.310278,
+      "peak_frame": 5464,
+      "visible_mean": 0.985508
+    },
+    "lens": {
+      "mean": 1.011815,
+      "max": 1.349242,
+      "peak_frame": 5378,
+      "visible_mean": 1.1101
+    },
+    "delta_error": {
+      "mean": 0.463685,
+      "max": 1.487109,
+      "peak_frame": 5377,
+      "visible_mean": 0.493813
+    },
+    "ribbon_delta_error": {
+      "mean": 0.631862,
+      "max": 1.434506,
+      "peak_frame": 5409,
+      "visible_mean": 0.684122
+    },
+    "sun_delta_error": {
+      "mean": 0.609133,
+      "max": 1.523713,
+      "peak_frame": 5378,
+      "visible_mean": 0.649454
+    },
+    "peak": {
+      "mean": 37.496,
+      "max": 103.0,
+      "peak_frame": 5472,
+      "visible_mean": 40.95283
+    }
+  }
+}

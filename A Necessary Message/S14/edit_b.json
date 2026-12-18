@@ -1,0 +1,29 @@
+{
+ "title": "XIV · Gold and glass",
+ "start": 5114,
+ "stop": 5375,
+ "preview": 5329,
+ "layers": [
+  [
+   "01 · Gold",
+   "S14/gold/layers.json",
+   ""
+  ],
+  [
+   "02 · Portrait",
+   "S14/face/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "5114": "Gold",
+  "5158": "Scarlet",
+  "5207": "Inscription",
+  "5294": "Heat",
+  "5297": "Pause",
+  "5300": "Eye",
+  "5318": "Aperture",
+  "5323": "Hold",
+  "5374": "Afterglow"
+ }
+}

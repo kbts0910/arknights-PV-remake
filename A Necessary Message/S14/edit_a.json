@@ -1,0 +1,24 @@
+{
+ "title": "XIV · Crossing the glacier",
+ "start": 4895,
+ "stop": 5114,
+ "preview": 4968,
+ "layers": [
+  [
+   "01 · Valley",
+   "S14/sun/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "4895": "Night",
+  "4903": "Light column",
+  "4910": "Sunrise",
+  "4926": "Shaft",
+  "4968": "Level lens",
+  "5010": "Wind",
+  "5075": "Embers",
+  "5105": "Radiance",
+  "5113": "Cut"
+ }
+}

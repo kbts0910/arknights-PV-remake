@@ -1,0 +1,26 @@
+{
+ "path": "S04/S04.blend",
+ "bytes": 103935408,
+ "scenes": [
+  {
+   "name": "IV · The procession",
+   "start": 1327,
+   "end": 1715,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 1117,
+   "markers": 11
+  }
+ ],
+ "images": 1032,
+ "packed": 1032,
+ "loose": [],
+ "missing": [],
+ "meshes": 1116,
+ "materials": 1116,
+ "actions": 1274
+}

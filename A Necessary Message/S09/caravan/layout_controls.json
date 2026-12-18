@@ -1,0 +1,1141 @@
+{
+  "parts": {
+    "gate": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "aerial": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "lace": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "thunder": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "onward": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    }
+  },
+  "planes": {
+    "advance_folded_arms": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_foreground": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_hair": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_hood": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_left_rank": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_longcoat": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_marcher": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_pack": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_paper": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_ribbon": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_visor": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "advance_watchman": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_armband": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_back_rank": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_cape": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_child": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_face": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_fingers": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_fringe": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_grasp": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_hair": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_leader": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_left_streamer": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_letter": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_loose_lock": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_paper": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_red_guard": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_right_streamer": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_sleeve": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_standard": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_tail": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_warden": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "banner_watchman": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "glow_advance": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "glow_banner": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "glow_hand": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "glow_sword": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "glow_visor": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_breastplate": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_cape": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_child": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_coat": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_face": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_features": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_hair": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_hand": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_hem": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_left_rank": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_mitt": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_paper": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_pigment": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_porcelain": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_tress": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "hand_warden": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "lace_l": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "lace_r": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "march_0_road": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "march_0_road_mist": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "march_1_road": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "march_1_road_mist": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_belt": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_blade": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_coat": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_far_watchman": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_fold": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_glove": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_muffler": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_pace": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_paper": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_rear_visor": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "sword_strap": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_buckle": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_column": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_crown": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_hood": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_left_rank": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_marcher": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_mask": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_paper": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_ribbon": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_right_arms": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_strap": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "visor_watchman": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    }
+  },
+  "type": {
+    "above": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "below": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "bloom": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "center": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "charcoal": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "east": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "forward": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "moving": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "phrase": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    },
+    "west": {
+      "dx": 0.0,
+      "dy": 0.0,
+      "scale": 1.0,
+      "alpha": 1.0,
+      "ccw": 0.0,
+      "pivot": [
+        960.0,
+        540.0
+      ]
+    }
+  }
+}

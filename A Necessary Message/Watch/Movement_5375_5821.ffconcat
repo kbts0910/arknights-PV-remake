@@ -1,0 +1,5 @@
+ffconcat version 1.0
+file 'cuts/f5375_5625.mp4'
+duration 10.00000000
+file 'cuts/f5625_5821.mp4'
+duration 7.84000000

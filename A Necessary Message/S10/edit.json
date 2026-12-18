@@ -1,0 +1,40 @@
+{
+ "title": "X · A flight of birds",
+ "start": 3668,
+ "stop": 3912,
+ "preview": 3839,
+ "layers": [
+  [
+   "01 · Amber sky",
+   "S10/dawn/horizon/layers.json",
+   ""
+  ],
+  [
+   "02 · Flight",
+   "S10/dawn/birds/layers.json",
+   ""
+  ],
+  [
+   "03 · Letterpress",
+   "S10/dawn/type/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "3668": "Black",
+  "3685": "Light",
+  "3699": "Chalk",
+  "3712": "Madder",
+  "3726": "Sun on the wing",
+  "3743": "Leader",
+  "3784": "Three birds",
+  "3807": "Downstroke",
+  "3821": "Bank",
+  "3839": "Lift",
+  "3845": "Glide",
+  "3857": "Near the letters",
+  "3874": "Into the haze",
+  "3891": "Focus shifts",
+  "3907": "One last glint"
+ }
+}

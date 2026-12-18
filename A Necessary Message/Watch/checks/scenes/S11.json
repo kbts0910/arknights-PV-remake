@@ -1,0 +1,26 @@
+{
+ "path": "S11/S11.blend",
+ "bytes": 307202590,
+ "scenes": [
+  {
+   "name": "XI · The beacon",
+   "start": 3912,
+   "end": 4117,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 5630,
+   "markers": 8
+  }
+ ],
+ "images": 5628,
+ "packed": 5628,
+ "loose": [],
+ "missing": [],
+ "meshes": 5629,
+ "materials": 5629,
+ "actions": 5628
+}

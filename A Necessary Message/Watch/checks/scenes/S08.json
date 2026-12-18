@@ -1,0 +1,26 @@
+{
+ "path": "S08/S08.blend",
+ "bytes": 206677511,
+ "scenes": [
+  {
+   "name": "VIII · Letter in the snow",
+   "start": 2869,
+   "end": 3282,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 3496,
+   "markers": 11
+  }
+ ],
+ "images": 3494,
+ "packed": 3494,
+ "loose": [],
+ "missing": [],
+ "meshes": 3495,
+ "materials": 3495,
+ "actions": 3577
+}

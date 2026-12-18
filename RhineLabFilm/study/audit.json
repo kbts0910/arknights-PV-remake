@@ -1,0 +1,564 @@
+{
+  "blender": "4.5.9 LTS",
+  "frames": 7969,
+  "fps": 25,
+  "file": "Visit-Full.blend",
+  "scenes": 25,
+  "objects": 7821,
+  "fonts": 0,
+  "editable_texts": 748,
+  "packed": 45,
+  "movie_or_sequence_inputs": 0,
+  "source_audio_tracks": 0,
+  "strips": 31,
+  "shots": {
+    "preface": {
+      "frames": [
+        0,
+        168
+      ],
+      "name": "01  •  Partners",
+      "objects": 10,
+      "font_objects": 3,
+      "motion_blur": false,
+      "camera": "Camera • preface",
+      "collections": [
+        "00    Camera  /  preface",
+        "01    bilibili",
+        "02    Hypergryph",
+        "03    Boot film"
+      ]
+    },
+    "visit": {
+      "frames": [
+        169,
+        1024
+      ],
+      "name": "VISIT   /   X-001",
+      "objects": 899,
+      "font_objects": 185,
+      "motion_blur": true,
+      "camera": "Visit • 36mm gate",
+      "collections": [
+        "00    Camera & timecode",
+        "01    Paper & helices",
+        "02    Request & authentication",
+        "03    Infinity • draw and chase",
+        "04    Fixed masthead",
+        "05    Scan • variable arcs",
+        "06    Welcome • knockout",
+        "07    File selection & classification",
+        "08    Chinese captions",
+        "09    Library • linked cases",
+        "10    X-001 • captive carriage",
+        "09b    Illuminated carrier",
+        "10    Registration",
+        "11    Optics • lathed annuli",
+        "12    Decryption • contact marks",
+        "13   08b   Window / internal reflection",
+        "13   08    Amber leader",
+        "13   07    S-wrap & tension wires",
+        "13   06    Registration fingers",
+        "13   05    Follower Ø 457.6",
+        "13   04    Drive drum Ø 688.8",
+        "13   03    Sleeve / departing case",
+        "13   01    Bearing constraints",
+        "13    Closed / optical guides"
+      ]
+    },
+    "reels": {
+      "frames": [
+        1025,
+        1309
+      ],
+      "name": "03  •  Optical archive",
+      "objects": 432,
+      "font_objects": 5,
+      "motion_blur": true,
+      "camera": "Camera • reels",
+      "collections": [
+        "00    Camera  /  reels",
+        "01    Bearing constraints",
+        "02    Ruler & work surface",
+        "03    Sleeve / departing case",
+        "04    Drive drum Ø 688.8",
+        "05    Follower Ø 457.6",
+        "06    Registration fingers",
+        "07    S-wrap & tension wires",
+        "08    Amber leader",
+        "08b   Window / internal reflection"
+      ]
+    },
+    "corridor": {
+      "frames": [
+        1310,
+        1488
+      ],
+      "name": "04  •  Trimounts",
+      "objects": 423,
+      "font_objects": 0,
+      "motion_blur": true,
+      "camera": "Camera • corridor",
+      "collections": [
+        "00    Camera  /  corridor",
+        "01    Diffused light & adjacent laboratory",
+        "02    Polished stone / five risers",
+        "03    Reflective floor",
+        "04    Ceiling / service rail",
+        "05    Mirrored threshold",
+        "06    Side elevations / glass"
+      ]
+    },
+    "directory": {
+      "frames": [
+        1489,
+        1817
+      ],
+      "name": "05  •  Departments",
+      "objects": 165,
+      "font_objects": 24,
+      "motion_blur": true,
+      "camera": "Camera • directory",
+      "collections": [
+        "00    Camera  /  directory",
+        "01    Datalink",
+        "02    Search command",
+        "03    Tiles",
+        "04    Station words / strobing lockups",
+        "05    Cursors",
+        "06    Entrance dynamics"
+      ]
+    },
+    "kristen": {
+      "frames": [
+        1818,
+        2359
+      ],
+      "name": "06  •  General Control",
+      "objects": 161,
+      "font_objects": 24,
+      "motion_blur": true,
+      "camera": "Camera • kristen",
+      "collections": [
+        "00    Camera  /  kristen",
+        "01    Lighting",
+        "02    Kristen Wright / silhouette",
+        "03    Nameplate",
+        "10    Intranet / navigation",
+        "11    Department name",
+        "12    Indexed carrier / ripple",
+        "13    Photographic section plates",
+        "04    Scan signal"
+      ]
+    },
+    "structure": {
+      "frames": [
+        2360,
+        3025
+      ],
+      "name": "07  •  Structural Studies",
+      "objects": 408,
+      "font_objects": 54,
+      "motion_blur": true,
+      "camera": "Camera • structure",
+      "collections": [
+        "00    Camera  /  structure",
+        "01    Archive light",
+        "10    Intranet / navigation.001",
+        "11    Department name.001",
+        "12    Indexed carrier / ripple.001",
+        "13    Photographic section plates.001",
+        "02    Light table / acrylic carrier",
+        "05    Personnel / photographic plate",
+        "06    Nameplate / AHRENS PARVIS",
+        "07    Biographical fields",
+        "03    Study / secondary legend",
+        "04    Scientific studies / STRU",
+        "20   Ground glass",
+        "21   Molecular model"
+      ]
+    },
+    "energy": {
+      "frames": [
+        3026,
+        3635
+      ],
+      "name": "08  •  Energy",
+      "objects": 416,
+      "font_objects": 54,
+      "motion_blur": true,
+      "camera": "Camera • energy",
+      "collections": [
+        "00    Camera  /  energy",
+        "01    Archive light.001",
+        "10    Intranet / navigation.002",
+        "11    Department name.002",
+        "12    Indexed carrier / ripple.002",
+        "13    Photographic section plates.002",
+        "02    Light table / acrylic carrier.001",
+        "05    Personnel / photographic plate.001",
+        "06    Nameplate / FERDINAND CLOONEY",
+        "07    Biographical fields.001",
+        "03    Study / secondary legend.001",
+        "04    Scientific studies / NRG",
+        "04.1    Thermal field",
+        "04.2    Thermal resources / reader"
+      ],
+      "reflected_rotation": [
+        {
+          "frame": 3098,
+          "local_basis_error": 5.960464477539063e-08,
+          "change": null
+        },
+        {
+          "frame": 3111,
+          "local_basis_error": 5.960464477539063e-08,
+          "change": 0.12656044960021973
+        },
+        {
+          "frame": 3160,
+          "local_basis_error": 1.1920928955078125e-07,
+          "change": 0.4206845760345459
+        },
+        {
+          "frame": 3225,
+          "local_basis_error": 1.7881393432617188e-07,
+          "change": 0.6524724066257477
+        },
+        {
+          "frame": 3305,
+          "local_basis_error": 5.960464477539063e-08,
+          "change": 0.7433739006519318
+        }
+      ]
+    },
+    "originium": {
+      "frames": [
+        3636,
+        4186
+      ],
+      "name": "09  •  Originium Arts",
+      "objects": 472,
+      "font_objects": 49,
+      "motion_blur": true,
+      "camera": "Camera • originium",
+      "collections": [
+        "00    Camera  /  originium",
+        "01    Archive light.002",
+        "10    Intranet / navigation.003",
+        "11    Department name.003",
+        "12    Indexed carrier / ripple.003",
+        "13    Photographic section plates.003",
+        "02    Light table / acrylic carrier.002",
+        "05    Personnel / photographic plate.002",
+        "06    Nameplate / DOROTHY FRANKS",
+        "07    Biographical fields.002",
+        "03    Study / secondary legend.002",
+        "04    Scientific studies / ORIG",
+        "04.1    Originium / fracture",
+        "04.2    Originium Arts / annotations",
+        "20   Ground glass.001",
+        "21   Originium"
+      ]
+    },
+    "ecology": {
+      "frames": [
+        4187,
+        4699
+      ],
+      "name": "10  •  Ecology",
+      "objects": 446,
+      "font_objects": 47,
+      "motion_blur": true,
+      "camera": "Camera • ecology",
+      "collections": [
+        "00    Camera  /  ecology",
+        "01    Archive light.003",
+        "10    Intranet / navigation.004",
+        "11    Department name.004",
+        "12    Indexed carrier / ripple.004",
+        "13    Photographic section plates.004",
+        "02    Light table / acrylic carrier.003",
+        "05    Personnel / photographic plate.003",
+        "06    Nameplate / MUELSYSE",
+        "07    Biographical fields.003",
+        "03    Study / secondary legend.003",
+        "04    Scientific studies / ECO",
+        "04.1    Water / crest and sheets",
+        "04.2    Evolution / observations"
+      ]
+    },
+    "expedition": {
+      "frames": [
+        4700,
+        5214
+      ],
+      "name": "11  •  Scientific Investigation",
+      "objects": 283,
+      "font_objects": 28,
+      "motion_blur": true,
+      "camera": "Camera • expedition",
+      "collections": [
+        "00    Camera  /  expedition",
+        "01    Archive light.004",
+        "10    Intranet / navigation.005",
+        "11    Department name.005",
+        "12    Indexed carrier / ripple.005",
+        "13    Photographic section plates.005",
+        "02    Light table / acrylic carrier.004",
+        "03    Study / secondary legend.004",
+        "04    Scientific studies / SCIEN",
+        "04.1    Scientific investigation / topography",
+        "04.2    Map / label and pointer"
+      ]
+    },
+    "bound": {
+      "frames": [
+        5176,
+        5965
+      ],
+      "name": "12  •  Endless records",
+      "objects": 1133,
+      "font_objects": 15,
+      "motion_blur": true,
+      "camera": "Camera • bound",
+      "collections": [
+        "00    Camera  /  bound",
+        "03    Spine / one full twist",
+        "03b    Foreground / tangent to the binding",
+        "03b    Foreground / binding rail",
+        "03    Track / Counterturn",
+        "03    Track / Folding shelf",
+        "03    Track / Return",
+        "03    Service bay / over the serial numbers",
+        "03    Printed labels and spines",
+        "04    Legend / service departments"
+      ]
+    },
+    "emblem": {
+      "frames": [
+        5922,
+        6139
+      ],
+      "name": "13  •  Identity",
+      "objects": 17,
+      "font_objects": 9,
+      "motion_blur": false,
+      "camera": "Camera • emblem",
+      "collections": [
+        "00    Camera  /  emblem",
+        "01    Milk glass / fade",
+        "02    Charge / never-ending line",
+        "03    RHINE · LAB"
+      ]
+    },
+    "interface": {
+      "frames": [
+        6140,
+        6635
+      ],
+      "name": "14  •  Restricted access",
+      "objects": 96,
+      "font_objects": 19,
+      "motion_blur": false,
+      "camera": "Camera • interface",
+      "collections": [
+        "00    Camera  /  interface",
+        "01    CRT ground",
+        "02    Login / tachometer",
+        "03    Meter / 2.37 pixels per frame",
+        "04    C-023 / file system"
+      ]
+    },
+    "infusion": {
+      "frames": [
+        6636,
+        6787
+      ],
+      "name": "15  •  Haydn",
+      "objects": 119,
+      "font_objects": 1,
+      "motion_blur": false,
+      "camera": "Camera • infusion",
+      "collections": [
+        "00    Camera  /  infusion",
+        "01    The bench / parallax",
+        "02    Striplights & flags",
+        "04    Inventory / deep rows",
+        "05     Translucent screens / atmospheric falloff",
+        "09    Film gate / print"
+      ]
+    },
+    "pills": {
+      "frames": [
+        6788,
+        6885
+      ],
+      "name": "16  •  Pharmaceuticals",
+      "objects": 672,
+      "font_objects": 22,
+      "motion_blur": false,
+      "camera": "Camera • pills",
+      "collections": [
+        "00    Camera  /  pills",
+        "01    Bright studio",
+        "02    Amber / stock",
+        "03    Tall jar",
+        "04    Short jar",
+        "05    Open jar",
+        "06    Tablets / stock",
+        "07    Loose capsules",
+        "08    Type card"
+      ]
+    },
+    "cells": {
+      "frames": [
+        6886,
+        7016
+      ],
+      "name": "17  •  Chimerism",
+      "objects": 44,
+      "font_objects": 12,
+      "motion_blur": false,
+      "camera": "Camera • cells",
+      "collections": [
+        "00    Camera  /  cells",
+        "01   Live cell • focus stage",
+        "02   Glass • scratches",
+        "03   SEM • focus independent"
+      ]
+    },
+    "incident": {
+      "frames": [
+        7017,
+        7438
+      ],
+      "name": "18  •  C-023",
+      "objects": 682,
+      "font_objects": 36,
+      "motion_blur": false,
+      "camera": "Camera • incident",
+      "collections": [
+        "00    Camera  /  incident",
+        "01    Archive negative • hand-drawn",
+        "02    Evidence tape",
+        "03    RH-1 archive • carbon",
+        "04    C-023 • case numbers",
+        "05    Interrupted headings",
+        "06    Referral and seal"
+      ]
+    },
+    "ink": {
+      "frames": [
+        7120,
+        7373
+      ],
+      "name": "18b  •  Precipitate",
+      "objects": 194,
+      "font_objects": 0,
+      "motion_blur": false,
+      "camera": "Camera • ink",
+      "collections": [
+        "00    Camera  /  ink",
+        "01    Photometer • gate",
+        "02    Absorption • turbulent colours",
+        "03    Meniscus and first contact",
+        "04    Jet / head",
+        "05    Pool / rising current",
+        "06    Tails • capillary eddies",
+        "06b    Terminal eddies • off-axis droplets",
+        "07    Ferrule / grain",
+        "08    Offsets • linear"
+      ]
+    },
+    "transfer": {
+      "frames": [
+        7439,
+        7662
+      ],
+      "name": "19  •  Subject transfer",
+      "objects": 237,
+      "font_objects": 14,
+      "motion_blur": true,
+      "camera": "Camera • transfer",
+      "collections": [
+        "00    Camera  /  transfer",
+        "01    Bearing constraints.001",
+        "02    Ruler & work surface.001",
+        "04    Drive drum Ø 688.001",
+        "05    Follower Ø 457.001",
+        "06    Registration fingers.001",
+        "07    S-wrap & tension wires.001",
+        "08    Amber leader.001",
+        "09    Rear registration",
+        "09b    Machined edges",
+        "08    Incident overlay"
+      ]
+    },
+    "warning": {
+      "frames": [
+        7663,
+        7833
+      ],
+      "name": "20  •  Access denied",
+      "objects": 27,
+      "font_objects": 4,
+      "motion_blur": false,
+      "camera": "Camera • warning",
+      "collections": [
+        "00    Camera  /  warning",
+        "01    CRT ground.001",
+        "02    Warning / carriage",
+        "03    Alert / flashes",
+        "04    Revocation",
+        "05    CRT collapse"
+      ]
+    },
+    "outro": {
+      "frames": [
+        7834,
+        7968
+      ],
+      "name": "21  •  Arknights",
+      "objects": 30,
+      "font_objects": 6,
+      "motion_blur": false,
+      "camera": "Camera • outro",
+      "collections": [
+        "00    Camera  /  outro",
+        "01    Main title",
+        "02    Studio signature"
+      ]
+    },
+    "os": {
+      "frames": [
+        1025,
+        7833
+      ],
+      "name": "22  •  Analysis OS",
+      "objects": 14,
+      "font_objects": 6,
+      "motion_blur": false,
+      "camera": "Camera • os",
+      "collections": [
+        "00    Camera  /  os",
+        "01    System marks"
+      ]
+    },
+    "dialogue": {
+      "frames": [
+        1025,
+        7833
+      ],
+      "name": "23  •  Dialogue",
+      "objects": 78,
+      "font_objects": 76,
+      "motion_blur": false,
+      "camera": "Camera • dialogue",
+      "collections": [
+        "00    Camera  /  dialogue",
+        "01    Dialogue   /   Noto Sans SC 500"
+      ]
+    }
+  }
+}

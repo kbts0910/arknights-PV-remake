@@ -1,0 +1,43 @@
+{
+  "first": 2147,
+  "last": 2415,
+  "covered": 269,
+  "layers": 348,
+  "optional_plates": 236,
+  "png_files": 582,
+  "keys": 10802,
+  "shots": {
+    "Hilt": {
+      "sampled": 12,
+      "scored": 12,
+      "mae": 4.782,
+      "psnr": 28.204,
+      "mae384": 3.843,
+      "worst": 2204
+    },
+    "Silk": {
+      "sampled": 12,
+      "scored": 12,
+      "mae": 7.298,
+      "psnr": 23.033,
+      "mae384": 5.677,
+      "worst": 2206
+    },
+    "Sight": {
+      "sampled": 12,
+      "scored": 12,
+      "mae": 8.808,
+      "psnr": 22.218,
+      "mae384": 6.349,
+      "worst": 2259
+    },
+    "Song": {
+      "sampled": 12,
+      "scored": 10,
+      "mae": 16.914,
+      "psnr": 17.525,
+      "mae384": 12.473,
+      "worst": 2318
+    }
+  }
+}

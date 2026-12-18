@@ -1,0 +1,42 @@
+# 风、鸦群与卷轴
+
+全局 F500–1096，对应 20.00–43.88 秒，25 fps。打开 `S02.blend` 后用时间线标记跳转。连续成片在 `../Watch/Movement_0500_1097.mp4`。前一镜见 `../S01/README.md`。
+
+| 全局范围 | 内容 | 调整位置 |
+| --- | --- | --- |
+| F500–604 | 风痕、头发、披风和上方墨迹 | [披风说明](cape/README.md) |
+| F605–745 | 纸张、活动遮幅、鸟群和双层片名 | [渡鸦说明](raven/README.md) |
+| F746–844 | 右下点火，片名随纸张烧开 | `verse/fire.py`、`verse/player.py` |
+| F845–1096 | 红绸、行列、印痕和歌词上卷 | `verse/knots.py`、`verse/relax.py`、`verse/typeset.py` |
+
+## 改动方法
+
+Blender 的相机正交投影，1 个单位对应 100 像素。画材已经打包。每层的透明度在该材质的 Opacity 节点，显示时段由对象的可见性关键帧控制。绸带用网格形态键控制。纸张烧蚀的边界由点火时刻图和进度节点共同控制。
+
+离线成片按 `Studio/edit.py` 切换镜头。点火层使用一个连续的燃烧时序场，火边与焦痕可以分别修改。卷轴的底图、绸带形变、印字、飞灰和雾分别合成。渲染成片时读取各段已生成的画材。改动 Blender 中的物件会影响该文件的渲染，离线视频需要改相应脚本或画材再导出。两个渲染器的半透明边缘、飞灰及曲面插值有差别。
+
+从磁盘上的分层素材导出本段，工作位置为项目内的 `A Necessary Message` 文件夹。
+
+```bat
+set "PYTHONPATH=.tools"
+python -m Studio.encode cut 500 605 746 845 1097
+python -m Studio.encode part 500 605 746 845 1097
+```
+
+重新制作卷轴画材时，依赖顺序为 atlas、fire、knots、dye、relax、paint、letters、typeset、print、grain、mist。模块名加前缀 `S02.verse.` 后通过 Python 的 `-m` 执行。重烘 Blender 辅助贴图可运行 `python -m Studio.prepare burn cloth`。前后两段共用了一小部分画材，保留 `S03` 里的干笔遮罩和 `Studio` 即可。
+
+## 复核位置
+
+- F499–502，观察发梢与右上方墨迹的间距。F524、543 发丝跨过树干的部分按相邻轮廓补齐。
+- F627–710，留意鸟群数量、前后景虚焦和字边飞白。暗部纸纹的位置与原片有差别。
+- F746–845，核对火边宽度和最后一片纸消失的时机。火星轨迹为重绘。
+- F996–1096，检查红绸折角遮挡歌词及墨雾变化。下一段的干笔换景会继续使用本段末尾的印版。
+
+## 第九版的衔接和焦边
+
+- 末帧的发束、独立天空层和右侧衣片在 F500–501 维持上一姿势，F502 换画。若修改 S01 收尾，在完成 S02 的披风分层后运行 `python -m S02.cape.handoff`，再重出两段。
+- F746–844 的点火时序仍由 `ignition.npy` 决定。在 [ember/trace.py](verse/ember/trace.py) 中，沿移动焦边把黑炭、火星和局部校正的作用范围拆成三个标量。95 张半分辨率控制图仅保留靠近焦边的数值。F757、782、806 和 831 与各自上一帧共用曝光。
+- 如要重新量取火边，先执行 `python -m S02.verse.ember.trace measure`，再执行 `python -m Studio.prepare burn` 生成 Blender 的透明画材。离线合成器读取 `traces` 和独立的片名、印花、光照、红绸及纸面素材。重出本段用 `python -m Studio.master section 2`。
+- [F810](verse/ember/plate_810.jpg)、[F822](verse/ember/plate_822.jpg)、[F829](verse/ember/plate_829.jpg) 自上而下放原片、调整前和调整后。F822 的画心平均通道差由 23.76 降到 18.03，F829 由 19.66 降到 13.65。两侧纹样比原片浅，火星的数量和落点仍有区别。
+
+[复刻成片与本轮 Blender 试渲](review/final_cycles.jpg) 左列为复刻视频，右列为 Cycles 试渲。两列都显示完整画幅。

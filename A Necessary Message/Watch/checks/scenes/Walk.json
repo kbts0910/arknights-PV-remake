@@ -1,0 +1,26 @@
+{
+ "path": "S06/Walk.blend",
+ "bytes": 6388672,
+ "scenes": [
+  {
+   "name": "VI · Walk on the ice",
+   "start": 2394,
+   "end": 2481,
+   "rate": 25.0,
+   "size": [
+    1920,
+    816
+   ],
+   "camera": "Camera · 1920 × 816",
+   "objects": 8,
+   "markers": 11
+  }
+ ],
+ "images": 0,
+ "packed": 0,
+ "loose": [],
+ "missing": [],
+ "meshes": 3,
+ "materials": 2,
+ "actions": 3
+}

@@ -1,0 +1,25 @@
+{
+ "title": "XIII · Collapse",
+ "start": 4521,
+ "stop": 4714,
+ "preview": 4609,
+ "layers": [
+  [
+   "01 · Bronze",
+   "S13/ruin/collapse.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "4521": "Crown",
+  "4572": "Handle",
+  "4582": "Scarlet",
+  "4595": "Splinter",
+  "4596": "Change of light",
+  "4619": "Storm",
+  "4671": "Grip",
+  "4681": "Earth",
+  "4693": "Sun",
+  "4713": "Dust"
+ }
+}

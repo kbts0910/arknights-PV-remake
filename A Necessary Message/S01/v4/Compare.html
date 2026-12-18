@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪原　·　A Necessary Message</title>
+<style>
+:root{color-scheme:dark;--ice:#b4d5e5;--mute:#9ba9b4;--rule:#2c3339}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;padding:0 clamp(12px,2.4vw,50px);background:#101316;color:#edf1f4;font:14px system-ui,"Microsoft YaHei",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,nav,section,aside,footer,figcaption{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;min-height:60px;border-bottom:1px solid var(--rule)}
+header b{font-size:15px;font-weight:500;padding-left:20px;border-left:1px solid #485058;margin-left:10px}
+h1{font:normal 22px Georgia,serif;margin:0;letter-spacing:.01em}
+button{font:inherit;border:1px solid transparent;border-radius:5px;color:#bcc7ce;background:none;padding:6px 12px;cursor:pointer;white-space:nowrap}
+button:hover,button[aria-pressed=true]{background:#2d363e;color:white}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ice)}
+header nav{border:1px solid var(--rule);border-radius:7px;gap:2px;padding:2px}
+nav svg{vertical-align:-2px;margin-right:8px;stroke:currentColor;fill:none;stroke-width:1.3}
+main{display:grid;grid-template-rows:1fr 1fr;gap:12px;padding:12px 0;min-height:0}
+main.pair{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:20px}
+article{container-type:size;display:grid;place-items:center}
+figure{margin:0;width:min(100cqw,calc((100cqh - 24px) * 16 / 9))}
+canvas{display:block;background:black;width:100%;height:auto;aspect-ratio:16/9}
+figcaption{height:24px;padding-bottom:6px;font-size:13px;font-weight:500;justify-content:space-between}
+small,output,time{font:13px Consolas,monospace;color:var(--mute);font-variant-numeric:tabular-nums}
+footer{flex-direction:column;align-items:stretch;border-top:1px solid var(--rule);padding:12px 0 18px;gap:9px}
+aside{gap:18px}
+input{flex:1;min-width:0;accent-color:var(--ice);cursor:pointer;margin:0;height:15px}
+#tc{color:var(--ice);font-size:15px}
+#run{background:var(--ice);color:#10171d;min-width:78px;font-weight:600}
+#run:hover{background:#d2eaf3}
+footer section>button:not(#run){border-color:#333c43;color:#e3e9ee}
+footer nav{gap:3px;margin-left:auto}
+nav button.active{color:var(--ice);background:#202a30}
+footer nav button small{margin-right:8px;font:12px Consolas,monospace;color:#83949f}
+#status{margin-left:6px;color:var(--mute);font-size:12px}
+#status.error{color:#ff9582}
+@media(max-width:1340px){#status:not(.error),footer nav button small{display:none}}
+@media(max-width:930px){button{padding:5px 7px}section{gap:6px}section>small{display:none}}
+@media(max-width:745px){header{min-height:46px}h1{font-size:16px}header b,nav svg,header small{display:none}main{gap:5px;padding:4px 0}footer section{flex-wrap:wrap;justify-content:center}footer nav{margin:0;justify-content:center;flex-basis:100%}footer{gap:4px;padding:6px 0}button{font-size:12px;padding:4px 6px}aside{gap:8px}#tc,time{font-size:12px}}
+@media(max-height:480px){header{min-height:38px}main{gap:4px;padding:2px 0}footer{gap:2px;padding:3px 0}button{padding-block:3px}figcaption{height:19px;padding:0}figure{width:min(100cqw,calc((100cqh - 19px) * 16 / 9))}}
+</style>
+<header>
+<section><h1>A Necessary Message</h1><b>01　雪原</b><small>1920 × 1080　25 fps</small></section>
+<nav aria-label="对照布局"><button id="stack" aria-pressed="true"><svg width="16" height="14"><rect x="1" y="1" width="14" height="5" rx="1"/><rect x="1" y="8" width="14" height="5" rx="1"/></svg>上下</button><button id="pair" aria-pressed="false"><svg width="16" height="14"><rect x="1" y="1" width="6" height="12" rx="1"/><rect x="9" y="1" width="6" height="12" rx="1"/></svg>左右</button></nav>
+</header>
+<main>
+<article><figure><figcaption>原片<output>—</output></figcaption><canvas width="1920" height="1080" aria-label="原片全画幅"></canvas></figure></article>
+<article><figure><figcaption>复刻<output>—</output></figcaption><canvas width="1920" height="1080" aria-label="复刻全画幅"></canvas></figure></article>
+</main>
+<footer>
+<aside><time id="tc">00:00:00</time><input type="range" step="1" min="0" max="499" value="87" id="time" aria-label="定位到帧"><time>00:20:00</time></aside>
+<section>
+<button id="run">播放</button><button id="prev" title="←">上一帧</button><button id="next" title="→">下一帧</button>
+<span id="status" role="status">载入中</span>
+<nav aria-label="镜头"><button data-n="0">片头</button><button data-n="87"><small>03.48</small>剑柄</button><button data-n="118"><small>04.72</small>树距</button><button data-n="152"><small>06.08</small>树根</button><button data-n="250"><small>10.00</small>行走</button><button data-n="365"><small>14.60</small>鞋靴</button><button data-n="465"><small>18.60</small>披风</button></nav>
+</section>
+</footer>
+<video hidden preload="auto" src="../A Necessary Message.mp4" id="ref" playsinline muted></video>
+<video hidden preload="auto" src="Snowfield_01.mp4" id="out" playsinline></video>
+<script>
+const $=id=>document.getElementById(id), vs=[$('ref'),$('out')], seekBar=$('time'), run=$('run');
+const canvases=[...document.querySelectorAll('canvas')], contexts=canvases.map(c=>c.getContext('2d',{alpha:false}));
+const jumps=[...document.querySelectorAll('[data-n]')], fps=25,last=499;
+let frame=87, playing=false, ready=false, serial=0, pending=87, wantPlay=false;
+function layout(pair){
+ document.querySelector('main').classList.toggle('pair',pair);
+ $('stack').setAttribute('aria-pressed',!pair);$('pair').setAttribute('aria-pressed',pair);
+}
+$('stack').onclick=()=>layout(false);$('pair').onclick=()=>layout(true);
+function display(n){
+ frame=n;seekBar.value=n;
+ document.querySelectorAll('output').forEach(t=>t.value='F '+String(n).padStart(3,'0')+' / 499');
+ $('tc').textContent='00:'+String(Math.floor(n/fps)).padStart(2,'0')+':'+String(n%fps).padStart(2,'0');
+ jumps.forEach((b,i)=>b.classList.toggle('active',n>=+b.dataset.n&&(!jumps[i+1]||n<+jumps[i+1].dataset.n)));
+}
+function paint(n,pair){
+ contexts.forEach((ctx,i)=>ctx.drawImage(pair[i],0,0,1920,1080));
+ display(n);
+}
+function error(message){$('status').className='error';$('status').textContent=message}
+const position=v=>Math.floor(v.currentTime*fps+0.00001);
+const queue=[new Map(),new Map()], pool=[];
+function clear(){for(const q of queue){for(const c of q.values())pool.push(c);q.clear()}}
+function seek(n){
+ serial++; playing=false;wantPlay=false;run.textContent='播放';vs.forEach(v=>v.pause());clear();
+ pending=Math.max(0,Math.min(last,n));
+ if(!ready)return;
+ for(const v of vs)v.currentTime=(pending+.25)/fps;
+ check();
+}
+function check(){
+ if(!ready||playing||vs.some(v=>v.seeking||v.readyState<2||position(v)!==pending))return;
+ paint(pending,vs);if(wantPlay)start();
+}
+function videoFrame(i,id){
+ const v=vs[i];
+ v.requestVideoFrameCallback((_,info)=>{
+  if(id!==serial||!playing)return;
+  videoFrame(i,id);
+  const n=Math.round(info.mediaTime*fps);
+  if(n>last||n<=frame)return;
+  const c=pool.pop()||document.createElement('canvas');
+  if(c.width!==1920){c.width=1920;c.height=1080}
+  c.getContext('2d',{alpha:false}).drawImage(v,0,0);
+  queue[i].set(n,c);
+  if(queue[1-i].has(n)){
+   paint(n,queue.map(q=>q.get(n)));
+   for(const q of queue)for(const [f,buf] of q)if(f<=n){pool.push(buf);q.delete(f)}
+  }
+  if(queue[i].size>6){
+   const f=queue[i].keys().next().value;pool.push(queue[i].get(f));queue[i].delete(f);
+  }
+  if(i===1){
+   const lag=vs[1].currentTime-vs[0].currentTime;
+   vs[0].playbackRate=Math.max(.82,Math.min(1.18,1+lag*4));
+  }
+ });
+}
+function toggle(){
+ if(!ready)return;
+ if(playing||wantPlay){seek(playing?frame:pending);return}
+ if(pending===last)seek(0);
+ wantPlay=true;run.textContent='暂停';check();
+}
+function start(){
+ const id=++serial;playing=true;wantPlay=false;vs[0].playbackRate=1;
+ vs.forEach((v,i)=>videoFrame(i,id));
+ Promise.all(vs.map(v=>v.play())).catch(()=>{if(id===serial){seek(frame);error('无法播放，请重新载入')}});
+}
+vs.forEach((v,i)=>{
+ v.onseeked=v.onloadeddata=check;
+ v.onerror=()=>error((i?'复刻':'原片')+'打开失败，请检查视频文件');
+});
+vs[1].onended=()=>seek(last);
+run.onclick=toggle;
+$('prev').onclick=()=>seek((playing?frame:pending)-1);
+$('next').onclick=()=>seek((playing?frame:pending)+1);
+seekBar.oninput=()=>seek(+seekBar.value);
+jumps.forEach(b=>b.onclick=()=>seek(+b.dataset.n));
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const button=({Space:'run',ArrowLeft:'prev',ArrowRight:'next'})[e.code];
+ if(button){e.preventDefault();if(!e.repeat||button!=='run')$(button).click()}
+};
+Promise.all(vs.map(v=>new Promise(ok=>{if(v.readyState)ok();else v.onloadedmetadata=ok}))).then(()=>{
+ ready=true;$('status').textContent='空格 播放 / 暂停　　← → 逐帧';seek(frame);
+});
+</script></html>

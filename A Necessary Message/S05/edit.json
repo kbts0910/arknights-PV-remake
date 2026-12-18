@@ -1,0 +1,39 @@
+{
+ "title": "V · Standards and kings",
+ "start": 1716,
+ "stop": 2147,
+ "preview": 2027,
+ "layers": [
+  [
+   "01 · Standard",
+   "S05/standard/layers.json",
+   ""
+  ],
+  [
+   "02 · Chess",
+   "S05/game/layers.json",
+   ""
+  ],
+  [
+   "03 · Two light pulses",
+   "S05/game/lightpass/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "1716": "The sky",
+  "1744": "In the rain",
+  "1798": "Gold ring",
+  "1815": "Black",
+  "1837": "Blue standard",
+  "1862": "Burnished gold",
+  "1898": "The board",
+  "1901": "Cold light",
+  "1922": "Warm reflection",
+  "1944": "Orbit",
+  "1981": "Breaking",
+  "2016": "The ranks",
+  "2077": "Two kings",
+  "2127": "Distance"
+ }
+}

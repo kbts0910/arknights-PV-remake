@@ -1,0 +1,39 @@
+{
+ "path": "S14/Valley.blend",
+ "bytes": 6322967,
+ "scenes": [
+  {
+   "name": "XIV · From the ground",
+   "start": 4895,
+   "end": 5113,
+   "rate": 25.0,
+   "size": [
+    1920,
+    816
+   ],
+   "camera": "Dolly · 219 keys",
+   "objects": 27,
+   "markers": 5
+  },
+  {
+   "name": "XIV · Relief inspection",
+   "start": 4895,
+   "end": 5113,
+   "rate": 25.0,
+   "size": [
+    1280,
+    896
+   ],
+   "camera": "Relief · orbit",
+   "objects": 16,
+   "markers": 0
+  }
+ ],
+ "images": 23,
+ "packed": 23,
+ "loose": [],
+ "missing": [],
+ "meshes": 25,
+ "materials": 25,
+ "actions": 5
+}

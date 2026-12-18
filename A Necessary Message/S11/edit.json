@@ -1,0 +1,28 @@
+{
+ "title": "XI · The beacon",
+ "start": 3912,
+ "stop": 4118,
+ "preview": 3992,
+ "layers": [
+  [
+   "01 · Rampart",
+   "S11/beacon/layers.json",
+   ""
+  ],
+  [
+   "02 · Tower beacon",
+   "S11/beacon/lamp/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "3912": "Clouds and bronze",
+  "4008": "Double exposure",
+  "4018": "Beyond the wall",
+  "4081": "Light",
+  "4086": "Lamp core",
+  "4088": "Beacon",
+  "4115": "Flame",
+  "4117": "White"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "title": "VIII · Letter in the snow",
+ "start": 2869,
+ "stop": 3283,
+ "preview": 2991,
+ "layers": [
+  [
+   "01 · Letter",
+   "S08/letter/layers.json",
+   ""
+  ],
+  [
+   "02 · Passing silk",
+   "S07/cord/layers.json",
+   ""
+  ],
+  [
+   "04 · Reading",
+   "S08/reading/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "2869": "Red wash",
+  "2870": "Hopeless",
+  "2876": "Paper",
+  "2912": "Wrist",
+  "2965": "Portrait",
+  "3030": "Firelight",
+  "3062": "Beside the tent",
+  "3120": "Flakes",
+  "3164": "What",
+  "3175": "Must be done",
+  "3240": "Passing light"
+ }
+}

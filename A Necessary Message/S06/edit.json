@@ -1,0 +1,46 @@
+{
+  "title": "VI · Tomorrow’s song",
+  "start": 2147,
+  "stop": 2482,
+  "preview": 2360,
+  "layers": [
+    [
+      "01 · Mural",
+      "S06/mural/layers.json",
+      ""
+    ],
+    [
+      "02 · Optical diffusion",
+      "S06/mural/optics.json",
+      ""
+    ],
+    [
+      "02 · Background focus",
+      "S06/pull/layers.json",
+      ""
+    ],
+    [
+      "03 · Ice and footprints",
+      "S06/steps/refined/layers.json",
+      ""
+    ]
+  ],
+  "cues": {
+    "2147": "Grip",
+    "2178": "Rage",
+    "2205": "Crimson",
+    "2233": "Peace",
+    "2259": "The eye",
+    "2287": "Tomorrow",
+    "2316": "Inversion",
+    "2369": "Mural",
+    "2394": "Black ink",
+    "2398": "Plant R",
+    "2414": "Plant L",
+    "2424": "Pass R",
+    "2437": "Plant R",
+    "2449": "Pass L",
+    "2463": "Plant L",
+    "2473": "Pass R"
+  }
+}

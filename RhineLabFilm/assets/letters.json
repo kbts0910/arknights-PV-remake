@@ -1,0 +1,38 @@
+{
+  "access": {
+    "text": "ACCESS PERMISSION REQUIRED",
+    "weight": "Medium"
+  },
+  "identity": {
+    "text": "ID CONFIRMED : JOYCE MOORE",
+    "weight": "Medium"
+  },
+  "request": {
+    "text": "REQUEST RECEIVED",
+    "weight": "Medium"
+  },
+  "processing": {
+    "text": "START PROCESSING...",
+    "weight": "Medium"
+  },
+  "permission": {
+    "text": "PERMISSION AUTHORIZED",
+    "weight": "Medium"
+  },
+  "brand": {
+    "text": "RHINE LAB",
+    "weight": "DemiBold"
+  },
+  "welcome": {
+    "text": "WELCOME TO",
+    "weight": "DemiBold"
+  },
+  "company": {
+    "text": "RHINE LAB.LLC.",
+    "weight": "DemiBold"
+  },
+  "database": {
+    "text": "INTERNAL DATABASE",
+    "weight": "DemiBold"
+  }
+}

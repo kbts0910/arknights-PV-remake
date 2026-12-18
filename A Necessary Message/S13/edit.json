@@ -1,0 +1,45 @@
+{
+ "title": "XIII · The gate",
+ "start": 4521,
+ "stop": 4895,
+ "preview": 4855,
+ "layers": [
+  [
+   "01 · Citadel",
+   "S13/ruin/layers.json",
+   ""
+  ],
+  [
+   "02 · Gate",
+   "S13/gate/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "4521": "Crown",
+  "4572": "Handle",
+  "4582": "Scarlet",
+  "4595": "Splinter",
+  "4596": "Change of light",
+  "4619": "Storm",
+  "4671": "Grip",
+  "4681": "Earth",
+  "4693": "Sun",
+  "4713": "Dust",
+  "4714": "Fallen",
+  "4762": "Red words",
+  "4764": "Peace",
+  "4811": "For",
+  "4815": "She",
+  "4819": "Will",
+  "4827": "Sing",
+  "4845": "Daybreak",
+  "4858": "Red seal",
+  "4861": "White seal",
+  "4869": "Rise",
+  "4878": "Tower",
+  "4884": "Vermilion",
+  "4886": "Afterglow",
+  "4892": "Dark"
+ }
+}

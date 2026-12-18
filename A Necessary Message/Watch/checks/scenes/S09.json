@@ -1,0 +1,26 @@
+{
+ "path": "S09/S09.blend",
+ "bytes": 287214446,
+ "scenes": [
+  {
+   "name": "IX · A drop of rain",
+   "start": 3283,
+   "end": 3667,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 3561,
+   "markers": 19
+  }
+ ],
+ "images": 3532,
+ "packed": 3532,
+ "loose": [],
+ "missing": [],
+ "meshes": 3560,
+ "materials": 3560,
+ "actions": 4772
+}

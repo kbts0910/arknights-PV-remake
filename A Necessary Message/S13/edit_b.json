@@ -1,0 +1,35 @@
+{
+ "title": "XIII · A song beyond the gate",
+ "start": 4714,
+ "stop": 4895,
+ "preview": 4855,
+ "layers": [
+  [
+   "01 · Fragments",
+   "S13/ruin/overhead.json",
+   ""
+  ],
+  [
+   "02 · Citadel",
+   "S13/gate/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "4714": "Fallen",
+  "4762": "Red words",
+  "4764": "Peace",
+  "4811": "For",
+  "4815": "She",
+  "4819": "Will",
+  "4827": "Sing",
+  "4845": "Daybreak",
+  "4858": "Red seal",
+  "4861": "White seal",
+  "4869": "Rise",
+  "4878": "Tower",
+  "4884": "Vermilion",
+  "4886": "Afterglow",
+  "4892": "Dark"
+ }
+}

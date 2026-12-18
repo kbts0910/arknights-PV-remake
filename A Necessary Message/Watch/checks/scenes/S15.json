@@ -1,0 +1,26 @@
+{
+ "path": "S15/S15.blend",
+ "bytes": 83704398,
+ "scenes": [
+  {
+   "name": "XV · The last light",
+   "start": 5375,
+   "end": 5820,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 2590,
+   "markers": 11
+  }
+ ],
+ "images": 2587,
+ "packed": 2587,
+ "loose": [],
+ "missing": [],
+ "meshes": 2589,
+ "materials": 2589,
+ "actions": 2597
+}

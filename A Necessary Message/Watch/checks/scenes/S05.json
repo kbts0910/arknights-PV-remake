@@ -1,0 +1,26 @@
+{
+ "path": "S05/S05.blend",
+ "bytes": 377425877,
+ "scenes": [
+  {
+   "name": "V · Standards and kings",
+   "start": 1716,
+   "end": 2146,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 3770,
+   "markers": 14
+  }
+ ],
+ "images": 3754,
+ "packed": 3754,
+ "loose": [],
+ "missing": [],
+ "meshes": 3769,
+ "materials": 3769,
+ "actions": 4110
+}

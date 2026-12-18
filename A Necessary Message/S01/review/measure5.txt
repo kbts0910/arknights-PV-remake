@@ -1,0 +1,11 @@
+F, on holds, ref/v4/v5, mean temporal difference, channel G
+300 324
+held 17 ankle [0.172 1.305 0.043] coat [0.128 2.798 0.072]
+new 8 ankle [22.019 14.659 12.239] coat [48.825 38.594 41.317]
+325 349
+held 17 ankle [0.265 6.722 0.233] coat [ 0.142 22.876  0.198]
+new 8 ankle [22.001  6.611 13.608] coat [47.49  23.598 40.808]
+300 351
+held 36 ankle [0.207 4.032 0.13 ] coat [ 0.127 13.215  0.128]
+new 16 ankle [22.01  10.635 12.924] coat [48.158 31.096 41.063]
+Checked all 52 frames of the character through F351.

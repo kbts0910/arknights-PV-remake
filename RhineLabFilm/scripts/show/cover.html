@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<title>莱茵生命 · 原版 / GPT-6 / GPT-6.3</title>
+<style>
+/* The series uses three true frame columns, with no filtering or repaint. */
+@font-face{font-family:MiSans;src:url("MiSans-Bold.woff2") format("woff2");font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#ebe6e0;color:#20211d;font:700 5.95vw/1 MiSans,"Microsoft YaHei",sans-serif}
+main{display:grid;grid-template-columns:repeat(3,1fr);height:100vh;width:100%;overflow:hidden}
+article{position:relative;display:grid;grid-template-rows:18fr 38fr 44fr;min-width:0;min-height:0}
+article+article::before{content:"";position:absolute;top:0;bottom:0;left:-.1vw;width:.21vw;background:#35352f;z-index:1}
+h2{margin:0;display:grid;place-content:center;font:inherit;letter-spacing:-.03em}
+article:first-child h2{font-size:5.65vw;letter-spacing:.015em}
+figure{position:relative;overflow:hidden;min-height:0;margin:0}
+img{position:absolute;top:50%;left:50%;height:auto;display:block;max-width:none}
+.rise img{width:187%;transform:translate(-44.2%,-40.3%)}
+.plate img{width:267%;transform:translate(-50.95%,-49.4%)}
+.six .plate img{transform:translate(-54.6%,-52.8%)}
+.plate{border-top:.19vw solid #35352f}
+main.accent .astra h2{background:#20211d;color:#fff9ef}
+main.single article{grid-template-rows:18fr 0fr 82fr}
+main.single .plate{border:0}
+main.single .plate img{width:323%}
+main.array article{grid-template-rows:18fr 82fr 0fr}
+main.array .plate{border:0}
+main.array .rise img{width:240%;transform:translate(-31.5%,-47%)}
+@media(max-aspect-ratio:3/2){
+  article{grid-template-rows:15fr 39fr 46fr}
+  h2{font-size:6.1vw}
+  .rise img{width:196%;transform:translate(-44.2%,-43%)}
+  .plate img{width:268%}
+  main.single article{grid-template-rows:15fr 0fr 85fr}
+  main.single .plate img{width:350%;top:47%}
+  main.array article{grid-template-rows:15fr 85fr 0fr}
+  main.array .rise img{width:343%;transform:translate(-32%,-47%)}
+}
+</style>
+<main id="cover"></main>
+<script>
+const q=new URLSearchParams(location.search), root=document.querySelector("main");
+root.className=q.get("style")||"accent";
+for(const [source,label] of [["source","原版"],["six","GPT-6"],["astra","GPT-6.3"]]){
+ const a=document.createElement("article");
+ a.className=source;
+ const title=document.createElement("h2");
+ title.textContent=label;
+ a.append(title);
+ for(const [name,f] of [["rise",q.get("take")==="825"?825:820],["plate",995]]){
+   const figure=document.createElement("figure"),img=new Image();
+   figure.className=name;img.src=source+"-"+f+".png";
+   figure.append(img);a.append(figure);
+ }
+ root.append(a);
+}
+</script></html>

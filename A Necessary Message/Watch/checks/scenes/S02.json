@@ -1,0 +1,26 @@
+{
+ "path": "S02/S02.blend",
+ "bytes": 231166417,
+ "scenes": [
+  {
+   "name": "II · Flight and paper",
+   "start": 500,
+   "end": 1096,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 1622,
+   "markers": 13
+  }
+ ],
+ "images": 1192,
+ "packed": 1192,
+ "loose": [],
+ "missing": [],
+ "meshes": 1621,
+ "materials": 1619,
+ "actions": 1842
+}

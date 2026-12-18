@@ -1,0 +1,506 @@
+{
+  "junction": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "follower": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "underbar": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "edge": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "crossing": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "low": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "sleeve": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "haze": {
+    "velocity": [
+      -6.88,
+      3.89
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "collar": {
+    "velocity": [
+      -5.6,
+      2.88
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "under_rim": {
+    "velocity": [
+      -5.6,
+      2.88
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "parallel": {
+    "velocity": [
+      -5.6,
+      2.88
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "low_rim": {
+    "velocity": [
+      -5.6,
+      2.88
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "lamp": {
+    "velocity": [
+      -5.6,
+      2.88
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "reflection": {
+    "velocity": [
+      -5.6,
+      2.88
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "small_amber": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      239.0,
+      239.0,
+      242.0
+    ]
+  },
+  "wide_shard": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      239.0,
+      239.0,
+      242.0
+    ]
+  },
+  "white_shard": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      239.0,
+      239.0,
+      242.0
+    ]
+  },
+  "ice_chip": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      239.0,
+      239.0,
+      242.0
+    ]
+  },
+  "aqua_dash": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      164.0,
+      172.0,
+      125.0
+    ]
+  },
+  "aqua_bud": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      164.0,
+      172.0,
+      125.0
+    ]
+  },
+  "petals": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      216.0,
+      228.0,
+      201.0
+    ]
+  },
+  "little_spray": {
+    "velocity": [
+      -2.15,
+      2.42
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      216.0,
+      228.0,
+      201.0
+    ]
+  },
+  "lamp_spill": {
+    "velocity": [
+      -1.762,
+      1.693
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      224.0,
+      227.0,
+      216.0
+    ]
+  },
+  "lamp_dust": {
+    "velocity": [
+      -1.762,
+      1.693
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      239.0,
+      239.0,
+      242.0
+    ]
+  },
+  "lamp_flake": {
+    "velocity": [
+      -1.762,
+      1.693
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      238.0,
+      238.0,
+      222.0
+    ]
+  },
+  "scar": {
+    "velocity": [
+      -1.762,
+      1.693
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      224.0,
+      227.0,
+      216.0
+    ]
+  },
+  "scar_side": {
+    "velocity": [
+      -1.762,
+      1.693
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      224.0,
+      227.0,
+      216.0
+    ]
+  },
+  "hood_sliver": {
+    "velocity": [
+      -1.762,
+      1.693
+    ],
+    "offset": [
+      0.0,
+      0.0
+    ],
+    "opacity": 1.0,
+    "radius": 1.0,
+    "angle": 0.0,
+    "tint": [
+      224.0,
+      227.0,
+      216.0
+    ]
+  }
+}

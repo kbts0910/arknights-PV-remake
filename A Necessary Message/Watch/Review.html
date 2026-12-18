@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审片  ·  A Necessary Message</title>
+<style>
+:root{color-scheme:dark;--ash:#a9b0b5;--line:#343738;--accent:#ffc891;--f:#f6f3ed}
+*{box-sizing:border-box}
+body{margin:0;background:#141617;color:var(--f);font:14px system-ui,"Microsoft YaHei",sans-serif;display:grid;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:0 clamp(10px,2vw,34px);gap:12px}
+header,section,nav,figcaption,aside,footer,.group{display:flex;align-items:center;gap:10px;min-width:0}
+header{min-height:62px;border-bottom:1px solid var(--line);justify-content:space-between}
+h1{font:normal 23px Georgia,serif;margin:0;white-space:nowrap}
+header small{margin-left:12px;color:var(--ash);padding-left:20px;border-left:1px solid #54585b}
+button,select{font:inherit;color:var(--f);border:1px solid var(--line);border-radius:5px;background:#202324;cursor:pointer;min-height:34px;padding:6px 14px;white-space:nowrap}
+button:hover,select:hover{background:#323737}
+select{max-width:min(310px,30vw)}
+option{font-size:15px}
+.group{gap:0}
+.group button{border-radius:0;color:#bec3c6;background:none}
+.group button:first-child{border-radius:5px 0 0 5px}
+.group button:last-child{border-radius:0 5px 5px 0}
+button[aria-pressed=true],.group button[aria-pressed=true]{color:#fff7ed;background:#3c332c;border-color:#b27b58}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{display:grid;min-height:0;grid-template-rows:1fr 1fr;gap:11px}
+main.pair{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:20px}
+article{container-type:size;display:grid;place-items:center;min-width:0;min-height:0}
+figure{width:min(100cqw,calc((100cqh - 27px)*16/9));margin:0;outline:1px solid #212425}
+figcaption{height:27px;justify-content:space-between;padding:0 1px 6px 0;font-size:13px}
+figcaption b{border-left:4px solid #91afbd;padding-left:10px;font-weight:500;line-height:14px}
+article+article b{border-color:#db8558}
+time,output,small,.num{font:13px Consolas,monospace;color:var(--ash);font-variant-numeric:tabular-nums}
+canvas{background:#080808;display:block;width:100%;aspect-ratio:16/9}
+footer{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);padding:10px 0 14px;gap:10px}
+aside{gap:14px}
+#jump{display:flex;gap:6px;align-items:center;flex:none;color:var(--ash);font:14px Consolas,monospace}
+#target{width:66px;color:var(--f);background:#101314;border:1px solid var(--line);border-radius:4px;padding:4px 6px;font:14px Consolas,monospace}
+#jump button{min-height:26px;padding:3px 10px;font:12px "Microsoft YaHei",sans-serif}
+#topic{cursor:default}
+@media(max-width:550px){#jump button{display:none}#target{width:50px}#end{display:none}}
+#current{color:var(--accent);font-size:16px}
+#pos{width:100%;min-width:0;margin:0;cursor:pointer;accent-color:var(--accent)}
+#run{min-width:84px;color:#1c1b18;background:var(--accent);border-color:transparent;font-weight:600}
+#run:hover{background:#ffdbb2}
+#topic{flex:1;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:#d3d5d4}
+nav{flex-wrap:wrap}
+#topic em{font-style:normal;color:var(--accent);margin-right:10px}
+#status{margin-left:auto;color:var(--ash)}
+#status.err{color:#ff9382}
+#pairfilm{position:fixed;top:0;left:0;opacity:.002;pointer-events:none;width:1px;height:1px}
+@media(max-width:1100px){header small,#status:not(.err){display:none}button,select{padding:5px 8px}nav{gap:6px}header{min-height:48px}h1{font-size:18px}}
+@media(max-width:790px){body{gap:5px;padding:0 8px}header{flex-wrap:wrap;padding:6px 0}header nav{margin-left:auto}h1{font-size:16px}#topic{display:block;flex-basis:100%;font-size:12px}button,select{font-size:12px}footer{gap:6px;padding:6px 0}main.pair{gap:5px}}
+@media(max-height:520px){body{gap:3px}footer{gap:3px;padding:3px 0}header{min-height:36px}h1{font-size:16px}button,select{min-height:26px;padding-block:3px}section.meta{display:none}main{gap:3px}}
+#moments{justify-content:center;gap:4px}
+#moments button{background:transparent;border-color:transparent;color:#b8bdc0;font-size:13px;padding:4px 8px;min-height:30px}
+#moments button[aria-current=true]{background:#3c332c;color:#ffd19c}
+#moments button:hover{background:#343738;color:#fafafa}
+@media(max-width:1430px){#moments button:nth-child(n+8){display:none}header small{display:none}}
+@media(max-width:1050px){#moments button:nth-child(n+6){display:none}}
+@media(max-width:860px){#moments{display:none}}
+</style>
+<header><section><h1>A Necessary Message</h1><small>1920 × 1080　/　25 FPS</small></section>
+<nav id="moments" aria-label="快速查看"></nav>
+<nav><div class="group"><button id="stack" aria-pressed="false">上下</button><button id="pair" aria-pressed="true">左右</button></div>
+<button id="expand" title="全屏查看两幅画面">全屏</button><a href="Remake.mp4" style="color:var(--ash);margin-left:8px;text-underline-offset:4px">仅看复刻</a></nav></header>
+<main class="pair">
+<article><figure><figcaption><b>原片</b><output>—</output></figcaption><canvas width="1920" height="1080" aria-label="原片完整画幅"></canvas></figure></article>
+<article><figure><figcaption><b>复刻</b><output>—</output></figcaption><canvas width="1920" height="1080" aria-label="复刻完整画幅"></canvas></figure></article>
+</main>
+<footer>
+<section class="meta"><div id="topic"></div><span id="status" role="status">正在载入双画面</span></section>
+<aside><time id="current">00:00:00</time><input id="pos" type="range" min="0" step="1" aria-label="逐帧定位"><time id="end"></time><form id="jump"><label for="target" title="按 G 键输入帧号">F</label><input type="text" id="target" aria-label="输入帧号" inputmode="numeric" maxlength="7" autocomplete="off" spellcheck="false"><button>跳转</button></form></aside>
+<nav><button id="run">播放</button><div class="group"><button id="back" title="←">上一帧</button><button id="next" title="→">下一帧</button></div>
+<select id="rate" aria-label="播放速率"><option value=".25">0.25 ×</option><option value=".5">0.50 ×</option><option value=".75">0.75 ×</option><option value="1" selected>1.00 ×</option></select>
+<select id="chapter" aria-label="定位到镜头"></select>
+<button id="loop" aria-pressed="false">循环本段</button><button id="flag" title="定位到下一处待审帧">下一处待审</button>
+<button id="copy" title="复制当前帧号与时间码" style="margin-left:auto">复制帧号</button></nav>
+</footer>
+<video id="pairfilm" preload="auto" playsinline src="Full_Comparison.mp4"></video>
+<script src="cuts.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),v=$("pairfilm"),bar=$("pos"),fps=25;
+const ctx=[...document.querySelectorAll("canvas")].map(c=>c.getContext("2d",{alpha:false}));
+const labels=document.querySelectorAll("output"),last=edit.out-1,tc=n=>[Math.floor(n/1500),Math.floor(n/25)%60,n%25].map(x=>String(x).padStart(2,'0')).join(':');
+function address(){
+ const hash=/^#F?(\d+)$/i.exec(location.hash);
+ return hash?Math.min(last,Number(hash[1])):edit.first;
+}
+let frame=address(),pending=frame,playing=false,ready=false,loop=null,stamp=0,restart=false;
+const chapters=edit.cuts.filter(x=>x[0]<=last);
+const topics=[...new Set([...(edit.points||[]),...chapters.filter(x=>x[3]).map(x=>x[0])])].filter(n=>n>=0&&n<=last).sort((a,b)=>a-b);
+const target=$("target");
+target.title="0 – "+last;
+$("jump").onsubmit=e=>{
+ e.preventDefault();
+ const match=/^[fF]?\s*(\d+)$/.exec(target.value.trim());
+ if(!match||Number(match[1])>last){
+  target.setCustomValidity("请输入 0 到 "+last+" 之间的帧号");
+  target.reportValidity();return
+ }
+ seek(Number(match[1]));target.blur();target.value=String(pending);
+};
+target.onfocus=()=>target.select();
+target.oninput=()=>target.setCustomValidity("");
+target.onblur=e=>{target.setCustomValidity("");if(!e.relatedTarget||!$("jump").contains(e.relatedTarget))target.value=String(pending)};
+window.addEventListener("hashchange",()=>seek(address()));
+let opt,group=-1;
+for(const [n,b,name] of chapters) {
+ const i=edit.sections.findIndex(t=>n<t[1]);
+ if(i!==group){
+  group=i;opt=document.createElement("optgroup");opt.label="S"+String(i+1).padStart(2,"0")+"　"+edit.sections[i][2];
+  $("chapter").append(opt)
+ }
+ opt.append(new Option(tc(n)+"　"+name,String(n)))
+}
+const keys=[[96,"剑与飞墨"],[300,"12–14 秒"],[450,"右上水墨"],[487,"发梢与转场"],[810,"火边"],[2444,"雪地脚步"],[2855,"红绸"],[4968,"冰原"],[5472,"落日"]];
+for(const [n,name] of keys){
+ const a=document.createElement("button");a.textContent=name;a.title="F"+n+" · "+tc(n);a.dataset.n=n;
+ a.onclick=()=>{setLoop(null);seek(n)};$("moments").append(a)
+}
+bar.max=last;bar.value=frame;$("end").textContent=tc(last+1);
+const active=n=>[...chapters].reverse().find(t=>t[0]<=n)||chapters[0];
+function layout(side){
+ document.querySelector("main").classList.toggle("pair",side);
+ $("stack").setAttribute("aria-pressed",!side);$("pair").setAttribute("aria-pressed",side);
+}
+layout(innerWidth/innerHeight>1.4);
+$("stack").onclick=()=>layout(false);$("pair").onclick=()=>layout(true);
+document.onfullscreenchange=()=>{$("expand").textContent=document.fullscreenElement?"退出全屏":"全屏"};
+$("expand").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()};
+function show(n) {
+ if(v.readyState<2)return;
+ ctx[0].drawImage(v,0,72,1920,1080,0,0,1920,1080);
+ ctx[1].drawImage(v,0,1224,1920,1080,0,0,1920,1080);
+ frame=n;bar.value=n;if(document.activeElement!==target)target.value=String(n);$("current").textContent=tc(n);
+ for(const tag of labels)tag.value='F '+String(n).padStart(4,'0')+' / '+last;
+ for(const b of $("moments").children){const k=+b.dataset.n;b.setAttribute("aria-current",n>=k&&n<(k===487?526:k===450?487:active(k)[1]))}
+ const item=loop||active(n);$("chapter").value=item[0];
+ $("topic").textContent=item[3]?item[3]:item[2];
+ $("topic").title=item[2]+(item[3]?"　"+item[3]:"");
+ if(item[3]){const em=document.createElement('em');em.textContent='待审';$("topic").prepend(em)}
+}
+function setLoop(info) {
+ loop=info;$("loop").setAttribute('aria-pressed',!!loop);$("loop").textContent=loop?"退出循环":"循环本段";
+}
+function error(s){$("status").textContent=s;$("status").className="err"}
+function onSeek(){
+ if(!ready||playing||v.seeking||v.readyState<2||Math.floor(v.currentTime*fps+.001)!==pending)return;
+ show(pending);if(restart)play();
+}
+function seek(n,resume=false){
+ n=Math.max(0,Math.min(last,n));
+ if(loop&&(n<loop[0]||n>=loop[1]))setLoop(null);
+ ++stamp;playing=false;restart=resume;pending=n;v.pause();$("run").textContent=resume?"暂停":"播放";
+ if(!ready)return;
+ v.currentTime=(n+.35)/fps;onSeek();
+}
+function follow(id){
+ v.requestVideoFrameCallback((_,meta)=>{
+  if(id!==stamp||!playing)return;
+  let n=Math.min(last,Math.round(meta.mediaTime*fps));
+  if(loop&&n>=loop[1]){seek(loop[0],true);return}
+  show(n);follow(id);
+ });
+}
+function play(){
+ if(!ready)return;
+ const id=++stamp;playing=true;restart=false;$("run").textContent="暂停";
+ follow(id);v.play().catch(()=>{if(stamp===id){seek(frame);error('播放失败，请重新打开页面')}});
+}
+v.onended=()=>{if(loop)seek(loop[0],true);else seek(last)};
+v.onerror=()=>error("无法读取 Full_Comparison.mp4");
+v.onseeked=v.onloadeddata=onSeek;
+function init(){
+ if(ready)return;
+ if(v.videoWidth!==1920||v.videoHeight!==2304){error("双画面的分辨率异常");return}
+ ready=true;$("status").textContent="空格 播放　← → 逐帧　G 定位　L 循环　N 待审";seek(pending);
+}
+if(v.readyState>=1)init();else v.onloadedmetadata=init;
+$("run").onclick=()=>{if(playing||restart)seek(playing?frame:pending);else if(pending>=last)seek(loop?loop[0]:0,true);else play()};
+$("rate").onchange=()=>{v.playbackRate=Number($("rate").value)};
+$("back").onclick=()=>seek((playing?frame:pending)-1);
+$("next").onclick=()=>seek((playing?frame:pending)+1);
+$("chapter").onchange=()=>{const n=Number($("chapter").value);if(loop)setLoop(active(n));seek(n,playing)};
+bar.oninput=()=>seek(Number(bar.value));
+$("flag").onclick=()=>{setLoop(null);const item=topics.find(n=>n>(playing?frame:pending))??topics[0];if(item!==undefined)seek(item)};
+$("loop").onclick=()=>{if(loop)setLoop(null);else{setLoop(active(frame));seek(loop[0],true)}};
+$("copy").onclick=async()=>{
+ const msg="F"+frame+"  "+tc(frame)+"  "+active(frame)[2];
+ try{await navigator.clipboard.writeText(msg);$("copy").textContent="已复制";setTimeout(()=>$("copy").textContent="复制帧号",1200)}catch{$("status").textContent=msg}
+};
+onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.target===target){if(e.code==="Escape")target.blur();return}
+ if(e.code==="KeyG"){e.preventDefault();target.focus();target.select();return}
+ if(e.target.tagName==="SELECT"&&["ArrowUp","ArrowDown","Space","Enter"].includes(e.code))return;
+ const id=({Space:"run",ArrowLeft:"back",ArrowRight:"next",KeyL:"loop",KeyN:"flag"})[e.code];
+ if(id){e.preventDefault();if(!e.repeat||id==="back"||id==="next")$(id).click()}
+};
+document.querySelector("main").onclick=()=>$("run").click();
+</script>
+</html>

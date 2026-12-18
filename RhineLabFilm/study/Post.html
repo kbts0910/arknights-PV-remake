@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>莱茵生命 · 后期前后对照</title>
+<style>
+*{box-sizing:border-box} body{background:#f2efe9;color:#171614;font:16px/1.6 "Microsoft YaHei",sans-serif;margin:0 auto;width:min(96vw,1280px);padding:16px 0}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between;margin-bottom:12px}h1{font-size:20px;margin:0}small,#info{color:#635e56} #tc{color:#b64810;font:16px Consolas,monospace}button{font:inherit;font-size:14px;color:inherit;cursor:pointer;background:#ffffff;border:1px solid #cbc5bc;padding:5px 12px;border-radius:4px}button:hover{border-color:#b64810}button[aria-pressed=true]{background:#171614;color:#ffffff;border-color:transparent}
+#view{margin:14px auto;position:relative;width:min(100%,106vh);aspect-ratio:16/9;overflow:hidden;user-select:none;--pos:50%;background:#212322;outline:1px solid #3f4745}
+img{display:block;position:absolute;width:100%;height:100%;object-fit:cover;inset:0;pointer-events:none}#after{clip-path:inset(0 0 0 var(--pos))}
+#edge{position:absolute;left:var(--pos);top:0;bottom:0;width:2px;background:#ed762b;pointer-events:none}
+#edge::after{content:'‹ ›';white-space:nowrap;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);width:40px;height:36px;border-radius:6px;text-align:center;background:#211e1a;color:#f9954b;font:bold 24px/33px sans-serif;border:1px solid #f9954b}
+#view b{color:white;position:absolute;top:10px;background:#171614e8;left:10px;font-size:13px;font-weight:500;padding:5px 12px;border-radius:3px}#view b+ b{right:10px;left:auto;color:#f9954b}
+#slider{position:absolute;inset:0;margin:0;cursor:ew-resize;width:100%;height:100%;opacity:0}#view:focus-within{outline-color:#f9954b}
+#note{margin:.65em 0 .3em}footer,#info,#note{width:min(100%,106vh);margin-left:auto;margin-right:auto}#info{font-size:13px}a{color:#a9420a}#src{margin-left:auto;font-family:Consolas,monospace;font-size:14px}
+</style>
+<header><h1>莱茵生命：访问　/　后期拆解</h1><span id=tc></span></header>
+<nav id=shots></nav>
+<div id=view><img id=before alt="Blender 渲染层"><img id=after alt="合成后"><div id=edge></div><b>Blender 渲染层</b><b>合成后</b><input type=range min=0 max=100 id=slider aria-label="拖动左右分界"></div>
+<footer><button id=raw>只看渲染层</button><button id=pair>左右对照</button><button id=final>只看合成后</button><a id=src></a></footer>
+<p id=note></p><div id=info>拖动分界线比较同一帧。左边是合成所用的 Blender 画面层，右边是按成片脚本重新计算的编码前画面，包含该帧的角标和字幕。时间码末两位为帧。</div>
+<script>
+const rows=[
+[700,'stage','阵列扫光','porcelain','一大片暖光从左上往右下扫。观察档案盒的边缘，进入光区时会同时变亮、变软。这个光区的位置、大小和强度都可以分开调。'],
+[820,'stage','抽取高光','porcelain','抽取、遮挡和景深在左边已有。看提起的盒子左下角，后期又补了一宽一窄两团暖光。随后才叠上编号与定位线，所以它们不会跟着镜头虚焦。'],
+[980,'stage','磨砂消退','dock','看大小卷盘的清晰度。左边就已经有了半透明外壳，Blender 材质里分开控制清晰边界的位置和整层透光率。纸标和螺钉另有遮罩。'],
+[4100,'film/originium','多萝西','dossier','把分界线拖到右侧人物发梢。人物区域的红绿蓝通道分别移动不到一像素，姓名条和信息卡从效果里扣掉。对比时留意卡片背后的投影。'],
+[5305,'film/bound','拉远虚焦','dossier','镜头掠过盒子时，先生成较清楚和较模糊的两个版本。一个移动的椭圆区域决定哪里多保留细节，画面外围的高光再向暗部扩散。'],
+[7175,'film/ink','墨滴扩散','evidence','主体来自 Blender。后期让玻璃内的像素沿着两组旋涡方向偏移，再把红色沿墨丝边缘晕开。玻璃边界上的位移逐渐减小。'],
+[7199,'film/ink','水平拖影','evidence','同一段墨滴，接近切镜时多加了一道水平拖影。每一行横移的距离不同，再叠一层横向很强、纵向极弱的模糊。'],
+[7526,'film/transfer_clean','双环故障','splice','左边只取双环底层。先逐行错位，再把蓝、绿、红通道分别下移 12、上移 10、下移 9 像素，和变形后的画面混合。右边的记录文字由独立图层最后叠回。']
+]
+const $=id=>document.getElementById(id)
+function split(x){$('slider').value=x;$('view').style.setProperty('--pos',x+'%');$('edge').hidden=x==0||x==100;const [l,r]=$('view').querySelectorAll('b');l.hidden=x<17;r.hidden=x>83}
+function choose(i){
+const [f,k,n,s,d]=rows[i], pad=n=>String(n).padStart(2,'0'),num=String(f).padStart(4,'0')
+$('before').src='post/before/'+num+'.png';$('after').src='post/'+num+'.png'
+$('tc').textContent=[Math.floor(f/1500),Math.floor(f/25)%60,f%25].map(pad).join(':')+'　F '+num
+$('note').textContent=d;$('src').href='../scripts/film/'+s+'.py';$('src').textContent=s+'.py ↗'
+Array.from($('shots').children).forEach((b,j)=>b.setAttribute('aria-pressed',j==i))
+split(i===3?60:50);history.replaceState(null,'','#'+f)
+}
+rows.forEach((r,i)=>{const btn=document.createElement('button');btn.textContent=r[2];btn.onclick=()=>choose(i);$('shots').append(btn)})
+$('slider').oninput=e=>split(e.target.value)
+$('raw').onclick=()=>split(100);$('pair').onclick=()=>split(50);$('final').onclick=()=>split(0)
+let i=rows.findIndex(r=>r[0]===+location.hash.slice(1));choose(i<0?7:i)
+</script></html>

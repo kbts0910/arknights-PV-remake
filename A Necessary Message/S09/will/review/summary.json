@@ -1,0 +1,36 @@
+{
+  "frames": 119,
+  "holds": [
+    3565,
+    3589,
+    3614,
+    3638,
+    3663
+  ],
+  "layers": 1367,
+  "assets": 1366,
+  "roles": {
+    "paper": 35,
+    "matte": 2,
+    "rim": 70,
+    "stains": 72,
+    "pilot": 259,
+    "satin": 140,
+    "watch": 132,
+    "trail": 76,
+    "glints": 88,
+    "white_lace": 76,
+    "march": 4,
+    "moving_type": 152,
+    "calligraphy": 188,
+    "caption": 73
+  },
+  "z_max": 22.288,
+  "peak_active": 108,
+  "max_frame": 3553,
+  "max_mae": 3.433539,
+  "mae": 2.1655460588235296,
+  "rim_mae": 0.11296229411764702,
+  "changed_pixels_gt36": 0.0015811512605042018,
+  "layer_sha256": "bc18fc20087b4ca09d16f6964f6df6c987b9cada4c6469e3d1cb95e8aeb93b65"
+}

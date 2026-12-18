@@ -1,0 +1,44 @@
+{
+ "title": "VII · Wind and red knots",
+ "start": 2482,
+ "stop": 2869,
+ "preview": 2579,
+ "layers": [
+  [
+   "01 · Back and field",
+   "S07/hood/scenery.json",
+   ""
+  ],
+  [
+   "02 · Silk and lens",
+   "S07/cord/layers.json",
+   ""
+  ],
+  [
+   "02 · Silk and lens",
+   "S07/cord/eyeink/layers.json",
+   ""
+  ],
+  [
+   "03 · Illumination",
+   "S07/hood/aperture.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "2482": "Rear view",
+  "2544": "Wind",
+  "2576": "Turning",
+  "2596": "Light",
+  "2599": "Whiteout",
+  "2609": "Field",
+  "2639": "Standards",
+  "2683": "Wipe",
+  "2690": "Ribbon",
+  "2736": "Cross",
+  "2763": "Turn",
+  "2790": "Return",
+  "2820": "Open loop",
+  "2855": "Carmine"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "path": "S14/S14b.blend",
+ "bytes": 477290654,
+ "scenes": [
+  {
+   "name": "XIV · Gold and glass",
+   "start": 5114,
+   "end": 5374,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 4701,
+   "markers": 9
+  }
+ ],
+ "images": 4699,
+ "packed": 4699,
+ "loose": [],
+ "missing": [],
+ "meshes": 4700,
+ "materials": 4700,
+ "actions": 4699
+}

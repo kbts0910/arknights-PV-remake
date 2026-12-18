@@ -1,0 +1,44 @@
+{
+ "title": "IX · A drop of rain",
+ "start": 3283,
+ "stop": 3668,
+ "preview": 3351,
+ "layers": [
+  [
+   "01 · Rain",
+   "S09/rain/layers.json",
+   ""
+  ],
+  [
+   "02 · Caravan",
+   "S09/caravan/layers.json",
+   ""
+  ],
+  [
+   "03 · Will",
+   "S09/will/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "3283": "One drop",
+  "3298": "Reach",
+  "3326": "Cast light",
+  "3333": "The storm",
+  "3370": "Straps",
+  "3398": "Echo",
+  "3400": "Departure",
+  "3436": "Moving",
+  "3453": "Forward",
+  "3485": "Sword",
+  "3502": "First cross",
+  "3519": "Second cross",
+  "3547": "Withdraw",
+  "3549": "Return",
+  "3553": "Follow",
+  "3588": "Lettering",
+  "3618": "Pledge",
+  "3642": "Flare",
+  "3661": "Night"
+ }
+}

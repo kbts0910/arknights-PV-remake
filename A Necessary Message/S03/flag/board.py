@@ -1,0 +1,94 @@
+"""Common drawing and exposure utilities for the flag rig. Straight alpha, BGR."""
+from pathlib import Path
+import sys,json
+from functools import lru_cache
+BASE=Path(__file__).resolve().parent
+ROOT=BASE.parents[1]
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(ROOT))
+from Studio.source import save,read,np,c,unit,grab,u8
+from Studio.layers import Stack,Scene
+from pins import PINS,HEAD,CREST,STUDIES,PULL
+c.setNumThreads(2)
+ART=BASE/'art'
+ART.mkdir(exist_ok=True)
+START,END=1222,1326
+HOLDS=(1246,1270,1294,1319)
+RED=np.float32([0.,0.,44.])
+
+def surface_at(n):
+    return n-1 if n in HOLDS else n
+def end_at(n):
+    return n+1 if n+1 in HOLDS else n
+def hermite(data,n):
+    times=sorted(data)
+    i=np.clip(int(np.searchsorted(times,n))-1,0,len(times)-2)
+    a,b,d,e=[np.asarray(data[times[j]],np.float32) for j in (max(0,i-1),i,i+1,min(len(times)-1,i+2))]
+    t=float(np.clip((n-times[i])/(times[i+1]-times[i]),0.,1.))
+    return (2*b+(-a+d)*t+(2*a-5*b+4*d-e)*t*t+(-a+3*b-3*d+e)*t*t*t)*.5
+def field(seed,shape,xcell=1,ycell=None):
+    h,w=shape
+    rnd=np.random.default_rng(seed)
+    sample=rnd.standard_normal((max(2,h//(ycell or xcell)),max(2,w//xcell)),dtype='float32')
+    return c.resize(sample,(w,h),interpolation=c.INTER_CUBIC)
+def smooth(a):
+    a=unit(a)
+    return a*a*(3.-2.*a)
+def blur(p,s):
+    if s<=.05:return p.copy()
+    return c.GaussianBlur(p,(0,0),s)
+def encode(col,alpha):
+    h,w=alpha.shape
+    dst=np.empty((h,w,4),np.uint8)
+    dst[:,:,:3]=u8(col)
+    dst[:,:,3]=u8(255.*unit(alpha))
+    dst[dst[:,:,3]==0]=0
+    return dst
+def premul(dst):
+    d=dst.astype(np.float32)
+    d[:,:,:3]*=d[:,:,3:]/255.
+    return d
+def straight(d):
+    d[:,:,:3]*=255./np.maximum(.01,d[:,:,3:])
+    d[d[:,:,3]<=.5]=0
+    return u8(d)
+def shade_fade(pic,s):
+    return straight(blur(premul(pic),s)) if s else pic
+def poly(shape,pts):
+    f=np.zeros(shape,np.uint8)
+    c.fillPoly(f,[np.int32(np.rint(pts))],255,lineType=c.LINE_AA)
+    return f.astype(np.float32)/255.
+def box(n,last,x=0,y=0,a=1.,s=1.,r=0.):
+    return [[j,x,y,s,a,r] for j in sorted({n,last})]
+def around(data,a,b):
+    return {k:v for k,v in data.items() if a<=k<=b}
+def indexed(arr,n):
+    return arr[min(len(arr)-1,max(0,n))]
+class Board(Stack):
+    def __init__(self):
+        super().__init__(BASE,START,END)
+    def put(self,name,z,img,keys,trim=True,kind='png'):
+        if isinstance(img,np.ndarray):
+            if img.ndim==3 and img.shape[2]==4:
+                if not img[:,:,3].any():return
+                if trim:
+                    x,y,w,h=c.boundingRect(img[:,:,3])
+                    x=max(0,x-2)
+                    y=max(0,y-2)
+                    img=img[y:y+h+4,x:x+w+4]
+                    keys=[[n,u+x*s,v+y*s,s,a,r] for n,u,v,s,a,r in keys]
+                    assert all(k[-1]==0 for k in keys),name
+            f=save(ART/(name+'.'+kind),img).relative_to(ROOT).as_posix()
+        else:
+            f=img
+        return self.track(name,f,z,keys)
+    def hold(self,name,z,img,start,end,x=0,y=0,a=1.,**opts):
+        return self.put(name,z,img,box(start,end,x,y,a),**opts)
+    def unique(self,prefix,z,n,img,x=0,y=0,a=1.,**opts):
+        return self.hold(prefix+'_'+str(n),z,img,n,end_at(n),x,y,a,**opts)
+    def marked(self,name):
+        self.dump(name+'.json')
+def initial(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))['layers']
+def frames(ids):
+    return {n:im[132:948].copy() for n,im in grab(ids,crop=False)}

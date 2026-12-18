@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>莱茵生命：访问 · 逐帧对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#c5ed70;--fg:#e9ece6;--muted:#a1aca9;--line:#404846}
+body{background:#111514;color:var(--fg);margin:0;font:15px/1.5 "Microsoft Yahei UI","PingFang SC",sans-serif}
+header,main{width:min(1560px,95vw);margin:auto}
+header,nav,.tools,.caption,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{padding:22px 0 17px;border-bottom:1px solid var(--line)}
+header strong{letter-spacing:2px;font:600 17px Arial;color:var(--green)}
+h1{font-weight:500;letter-spacing:.4px;font-size:19px;margin:0}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{margin-left:auto;font-size:14px;gap:18px}
+.tools{margin:18px 0 12px}
+button,select{border:1px solid var(--line);background:#202624;padding:8px 13px;border-radius:4px;color:inherit;cursor:pointer;font:inherit}
+button:hover,select:hover{border-color:#8ba39a}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#283021}
+[hidden]{display:none!important}
+#chapter{min-width:175px}
+.group{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+code,time,.mono{font:14px/1.4 Consolas,monospace}
+time{color:var(--green)}
+.screen{background:#0a0c0b;outline:1px solid #353c39}
+video,#sheet{width:100%;display:block;aspect-ratio:16/5}
+#player{width:min(100%,120vh);margin:auto;background:#000;aspect-ratio:16/9}
+#reveal{width:min(100%,104vh);margin:auto;position:relative;aspect-ratio:16/9;overflow:hidden;--edge:50%}
+#reveal img{width:200%;height:auto;position:absolute;bottom:0;left:0;user-select:none;pointer-events:none}
+#reveal #new{left:-100%;clip-path:inset(0 0 0 calc(50% + var(--edge)*.5))}
+#reveal::after{content:"";position:absolute;top:0;height:100%;left:var(--edge);width:2px;background:var(--green);pointer-events:none}
+#reveal input{appearance:none;position:absolute;inset:0;margin:0;width:100%;height:100%;background:transparent;cursor:ew-resize}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:36px;background:var(--green)}
+#reveal span{position:absolute;background:#080a09db;padding:5px 12px;top:12px;left:12px;pointer-events:none;font-size:13px}
+#reveal span:last-child{left:auto;right:12px;color:var(--green)}
+.caption{color:var(--muted);padding:12px 0 15px;font-size:13px;min-height:50px}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px}
+#thumbs button{min-height:42px;background:#151a19;text-align:left;display:flex;justify-content:space-between;gap:5px}
+#thumbs [aria-pressed=true]{background:#29311e}
+#thumbs small{color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:17px 0;margin-top:20px}
+@media(max-width:770px){nav{margin:0}.spacer{flex:none}.tools{gap:6px}header{padding:12px 0}button,select{padding:6px 9px}.group{gap:4px}#hint{width:100%}#chapter{min-width:110px}nav a:nth-last-child(1){display:none}}
+</style>
+<header><strong>RHINE LAB</strong><h1>莱茵生命：访问　/　逐帧对照</h1>
+<nav><a id="studyLink" href="../../renders/Visit-Bilibili.mp4" hidden>四窗与全片 ↗</a><a href="../../renders/Visit-Full.mp4">完整成片 ↗</a><a id="compareLink" href="Compare.mp4">同步对照 ↗</a><a href="Overview.jpg">总览图 ↗</a><a href="Metrics.json">核验数据 ↗</a></nav></header>
+<main>
+<div class="tools">
+<select id="chapter" aria-label="选择片段"></select>
+<div class="group" id="tabs"><button data-mode="pair">并排</button><button data-mode="wipe">滑动叠看</button><button data-mode="sync">同步播放</button><button data-mode="film">重建成片</button></div>
+<div class="spacer"></div>
+<div class="group"><button id="prev">上一张</button><time id="pos"></time><button id="next">下一张</button></div>
+</div>
+<div class="screen">
+<img id="sheet" alt="原片与 Blender 重建逐帧对照">
+<div id="reveal" hidden>
+<img alt="原片" id="old"><img alt="Blender 重建" id="new">
+<input type="range" id="edge" min="0" max="100" value="50" aria-label="分割位置">
+<span>原片</span><span>Blender 重建</span>
+</div>
+<video id="sync" playsinline controls preload="none" hidden></video>
+<video id="player" playsinline controls preload="none" hidden></video>
+</div>
+<div class="caption"><span id="hint"></span><span class="spacer"></span><a id="zoom" target="_blank" rel="noopener">查看原尺寸对照图 ↗</a></div>
+<div id="thumbs"></div>
+<footer><span>1920 × 1080　/　25 fps　/　7969 帧</span><span>帧号从 0 开始。时间码的末两位是帧。</span><div class="spacer"></div><span>音轨取自本地原片。仅供制作核对。</span></footer>
+</main>
+<script>
+"use strict";
+const cfg=/*__VISIT__*/, $=id=>document.getElementById(id);
+const all=cfg.groups.flatMap(g=>g[2]), pad=(x,n=2)=>String(x).padStart(n,"0");
+const code=f=>[Math.floor(f/1500),Math.floor(f/25)%60,f%25].map(x=>pad(x)).join(":");
+const groupOf=f=>cfg.groups.findLastIndex(g=>f>=g[0]);
+const bound=f=>Math.max(0,Math.min(f,cfg.frames-1));
+const paths={sync:"Compare.mp4",film:"../../renders/Visit-Full.mp4"};
+const panels={pair:$("sheet"),wipe:$("reveal"),sync:$("sync"),film:$("player")};
+let mode="pair", frame=1000, chapter=-1;
+function isVideo(){return mode==="sync"||mode==="film"}
+function nearest(f){const ids=cfg.groups[groupOf(f)][2];return ids.reduce((a,b)=>Math.abs(f-a)<=Math.abs(f-b)?a:b)}
+function position(f){
+ frame=bound(f);
+ $("pos").textContent="F "+pad(frame,4)+"   "+code(frame);
+ const i=groupOf(frame);
+ if(i!==chapter){
+   chapter=i;$("chapter").value=String(i);$("thumbs").replaceChildren();
+   for(const n of cfg.groups[i][2]){
+     const b=document.createElement("button");
+     b.className="mono";b.innerHTML="F "+pad(n,4)+"<small>"+code(n)+"</small>";b.dataset.f=n;
+     b.onclick=()=>show(n);$("thumbs").append(b);
+   }
+ }
+ for(const el of $("thumbs").children)el.setAttribute("aria-pressed",String(+el.dataset.f===frame));
+}
+function show(f){
+ if(!isVideo())f=nearest(bound(f));
+ position(f);
+ if(isVideo()){
+   const v=panels[mode];v.pause();
+   if(!v.hasAttribute("src")){v.src=paths[mode];v.preload="auto"}
+   v.currentTime=(frame+.3)/cfg.fps;
+ }else{
+   const u="pairs/"+pad(frame,4)+".jpg";
+   for(const id of (mode==="pair"?["sheet"]:["old","new"]))$(id).src=u;
+   $("zoom").href=u;
+ }
+}
+function change(next){
+ if(isVideo())panels[mode].pause();
+ mode=next;
+ for(const [k,p] of Object.entries(panels))p.hidden=k!==mode;
+ for(const el of $("tabs").children)el.setAttribute("aria-pressed",String(el.dataset.mode===mode));
+ $("prev").textContent=isVideo()?"上一帧":"上一张";
+ $("next").textContent=isVideo()?"下一帧":"下一张";
+ $("hint").textContent=isVideo()?"左右方向键逐帧查看，空格播放或暂停。下方可跳到关键帧。":(mode==="wipe"?"拖动竖线比较同一位置。":"左为原片，右为重建。")+"左右方向键切换关键帧。";
+ $("zoom").hidden=isVideo();
+ show(frame);
+}
+function step(d){if(isVideo())show(frame+d);else show(all[(all.indexOf(frame)+all.length+d)%all.length])}
+for(const [i,g] of cfg.groups.entries())$("chapter").add(new Option(pad(i+1)+"   "+g[1],i));
+$("chapter").onchange=()=>{const g=cfg.groups[+$("chapter").value];show(isVideo()?g[0]:g[2][0])};
+$("edge").oninput=()=>$("reveal").style.setProperty("--edge",$("edge").value+"%");
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+for(const el of $("tabs").children)el.onclick=()=>change(el.dataset.mode);
+if(cfg.study)$("studyLink").hidden=false;
+if(!cfg.video){document.querySelector('[data-mode="sync"]').hidden=true;$("compareLink").hidden=true}
+for(const k of ["film","sync"]){
+ const v=panels[k];
+ const update=()=>{if(mode===k&&v.readyState>=1)position(Math.floor((v.currentTime+.00001)*cfg.fps))};
+ v.addEventListener("seeked",update);v.addEventListener("pause",update);
+ if(v.requestVideoFrameCallback){
+   const callback=(t,meta)=>{if(mode===k&&!v.paused)position(Math.round(meta.mediaTime*cfg.fps));v.requestVideoFrameCallback(callback)};
+   v.requestVideoFrameCallback(callback);
+ }else v.addEventListener("timeupdate",update);
+}
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||["INPUT","SELECT","VIDEO"].includes(e.target.tagName))return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowLeft"?-1:1)}
+ if(e.code==="Space"&&isVideo()&&e.target.tagName!=="BUTTON"){e.preventDefault();const v=panels[mode];if(v.paused)v.play();else v.pause()}
+});
+if(/^#\d+$/.test(location.hash))frame=bound(+location.hash.slice(1));
+change("pair");
+</script></html>

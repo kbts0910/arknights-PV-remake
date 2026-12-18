@@ -1,0 +1,138 @@
+{
+  "images": 504,
+  "layers": 504,
+  "frames": 105,
+  "carry_displacement_px": {
+    "cornerVerse": [
+      0.0,
+      0.0
+    ],
+    "cornerLines": [
+      0.0,
+      0.0
+    ],
+    "GroundOnThe": [
+      0.0,
+      -1.0
+    ],
+    "GroundWhite": [
+      0.0,
+      -1.0
+    ],
+    "GroundEcho": [
+      0.0,
+      -1.0
+    ],
+    "GroundSpark": [
+      0.0,
+      -1.0
+    ],
+    "GroundInk": [
+      0.0,
+      -1.0
+    ],
+    "GroundInkEcho": [
+      0.0,
+      -1.0
+    ]
+  },
+  "holds": [
+    1246,
+    1270,
+    1294,
+    1319
+  ],
+  "groups": [
+    {
+      "range": [
+        1222,
+        1236
+      ],
+      "mae": 7.2546,
+      "G_reference": 27.66,
+      "G_reconstruction": 28.152,
+      "red_reference_pct": 6.514,
+      "red_reconstruction_pct": 7.461,
+      "peak_error_frame": 1223,
+      "peak_frame_mae": 8.1203
+    },
+    {
+      "range": [
+        1237,
+        1288
+      ],
+      "mae": 6.4087,
+      "G_reference": 25.157,
+      "G_reconstruction": 25.797,
+      "red_reference_pct": 13.11,
+      "red_reconstruction_pct": 12.845,
+      "peak_error_frame": 1250,
+      "peak_frame_mae": 7.5198
+    },
+    {
+      "range": [
+        1289,
+        1297
+      ],
+      "mae": 6.2366,
+      "G_reference": 23.85,
+      "G_reconstruction": 24.598,
+      "red_reference_pct": 18.772,
+      "red_reconstruction_pct": 17.665,
+      "peak_error_frame": 1290,
+      "peak_frame_mae": 6.6153
+    },
+    {
+      "range": [
+        1298,
+        1319
+      ],
+      "mae": 5.3628,
+      "G_reference": 17.356,
+      "G_reconstruction": 16.86,
+      "red_reference_pct": 75.087,
+      "red_reconstruction_pct": 74.878,
+      "peak_error_frame": 1298,
+      "peak_frame_mae": 7.602
+    },
+    {
+      "range": [
+        1320,
+        1325
+      ],
+      "mae": 5.2221,
+      "G_reference": 18.261,
+      "G_reconstruction": 17.805,
+      "red_reference_pct": 76.548,
+      "red_reconstruction_pct": 78.182,
+      "peak_error_frame": 1322,
+      "peak_frame_mae": 5.8756
+    },
+    {
+      "range": [
+        1326,
+        1326
+      ],
+      "mae": 0.0305,
+      "G_reference": 0.0,
+      "G_reconstruction": 0.0,
+      "red_reference_pct": 100.0,
+      "red_reconstruction_pct": 100.0,
+      "peak_error_frame": 1326,
+      "peak_frame_mae": 0.0305
+    },
+    {
+      "range": [
+        1222,
+        1326
+      ],
+      "mae": 6.1671,
+      "G_reference": 23.134,
+      "G_reconstruction": 23.456,
+      "red_reference_pct": 30.091,
+      "red_reconstruction_pct": 30.05,
+      "peak_error_frame": 1223,
+      "peak_frame_mae": 8.1203
+    }
+  ]
+}

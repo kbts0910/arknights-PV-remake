@@ -1,0 +1,5 @@
+Layer separation verified on all 50 frames. No ink outside 17 lock mattes.
+487 dark pixels [%] ref V5 V6 [ 0.059 33.156  0.   ]
+490 dark pixels [%] ref V5 V6 [26.605 28.725 29.045]
+493 dark pixels [%] ref V5 V6 [1.200e-02 1.919e+01 0.000e+00]
+MAE x1020:1403 y266:806 mean V5 V6 [21.864 16.234]

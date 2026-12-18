@@ -1,0 +1,26 @@
+{
+ "path": "S07/S07.blend",
+ "bytes": 228904060,
+ "scenes": [
+  {
+   "name": "VII · Wind and red knots",
+   "start": 2482,
+   "end": 2868,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 5070,
+   "markers": 14
+  }
+ ],
+ "images": 5068,
+ "packed": 5068,
+ "loose": [],
+ "missing": [],
+ "meshes": 5069,
+ "materials": 5069,
+ "actions": 5123
+}

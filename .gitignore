@@ -1,0 +1,63 @@
+# Local Git metadata from the upstream project snapshots
+**/.git/
+
+# Source videos, rendered deliveries and audio
+*.mp4
+*.m4s
+*.mov
+*.mkv
+*.wav
+*.aac
+*.flac
+*.m4a
+
+# Blender scenes and packed binary project files
+*.blend
+*.blend1
+*.blend2
+*.blend3
+
+# Generated images and render caches
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.exr
+*.tif
+*.tiff
+*.npz
+*.npy
+*.pyc
+*.pyd
+*.log
+
+# Local environments and generated directories
+.tools/
+**/__pycache__/
+node_modules/
+dist/
+build/
+release/
+renders/
+cache/
+tmp/
+temp/
+
+# Keep the workflow review images because they are documentation assets.
+!RhineLabUI-Workflow/images/
+!RhineLabUI-Workflow/images/*.jpg
+
+# Keep only runtime assets that belong to the UI source snapshot.
+!RhineLabUI/public/assets/
+!RhineLabUI/public/assets/**
+!RhineLabUI/public/audio/
+!RhineLabUI/public/audio/**
+!RhineLabUI/public/icons/
+!RhineLabUI/public/icons/**
+!RhineLabUI/src/assets/
+!RhineLabUI/src/assets/**
+!RhineLabUI/art/
+!RhineLabUI/art/**
+!RhineLabUI/wallpaper/
+!RhineLabUI/wallpaper/**

@@ -1,0 +1,49 @@
+{
+  "brightness": {
+    "Nimbus": 1,
+    "Crescent": 1,
+    "Dusk": 1,
+    "Vignette": 1,
+    "InnerDisc": 1,
+    "InnerHalo": 1,
+    "Limb": 1,
+    "Penumbra": 1,
+    "Twilight": 1,
+    "WestHaze": 1,
+    "Ember": 1,
+    "Crown": 1,
+    "LowerFlame": 1,
+    "GoldRim": 1,
+    "Band": 1,
+    "SnowFlare": 1,
+    "Vapour": 1,
+    "Silk": 1,
+    "Gleam": 1,
+    "FlightHigh": 1,
+    "FlightMiddle": 1,
+    "FlightLow": 1
+  },
+  "ribbon_y": {
+    "5405": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "5480": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "5615": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

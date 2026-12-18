@@ -1,0 +1,26 @@
+Checked 784 tracks. No ink outside 18 lock mattes. No lower ink from the sky track.
+Identical drawing times for the paper, wind and locks. No inherited transform on the sky.
+F446 upper <205 [%] [2.24 1.49 1.49] lower <160 [%] [5.45 2.12 2.12]
+F449 upper <205 [%] [5.7  4.18 4.14] lower <160 [%] [9.95 3.97 3.97]
+F452 upper <205 [%] [3.32 2.6  2.57] lower <160 [%] [1.47 0.02 0.05]
+F456 upper <205 [%] [2.72 2.42 2.41] lower <160 [%] [3.23 2.24 2.25]
+F465 upper <205 [%] [5.92 5.87 5.83] lower <160 [%] [0.18 0.   0.  ]
+F477 upper <205 [%] [13.   13.64 13.59] lower <160 [%] [13.84 11.83 11.85]
+F487 upper <205 [%] [13.19 13.86 13.72] lower <160 [%] [0.06 0.   0.  ]
+F490 upper <205 [%] [12.37 12.82 12.68] lower <160 [%] [26.61 28.52 28.6 ]
+F493 upper <205 [%] [11.72 12.32 12.28] lower <160 [%] [0.01 0.   0.  ]
+F499 upper <205 [%] [12.71 13.4  13.39] lower <160 [%] [20.77 16.17 16.22]
+F450..499 sky MAE V7,V8 [4.472 4.486]
+F450..499 sky coverage ref,V7,V8 [8.72 8.8  8.74]
+F456..499 sky MAE V7,V8 [4.543 4.559]
+F456..499 sky coverage ref,V7,V8 [9.34 9.59 9.52]
+Frame change G MAE, ref,V7,V8 on each new drawing after F456 [8.463 9.038 9.036]
+Frame change G MAE, ref,V7,V8 on held drawings after F456 [0.401 0.078 0.08 ]
+F446..455 transition G MAE V7,V8 [14.632 14.634]
+Edge 28 MAE v7 v8 [10.19  4.99]
+Fragment 19 MAE v7 v8 [30.71  6.13]
+Chip 13 MAE v7 v8 [19.4  9. ]
+Blue minus green in original stroke footprints 0 2.316
+Blue minus green in original stroke footprints 1 1.061
+Blue minus green in original stroke footprints 2 1.692
+Wrote CSV and six sheets.

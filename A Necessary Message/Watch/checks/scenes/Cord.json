@@ -1,0 +1,26 @@
+{
+ "path": "S07/Cord.blend",
+ "bytes": 80540945,
+ "scenes": [
+  {
+   "name": "Knots · projection and twist",
+   "start": 2690,
+   "end": 2869,
+   "rate": 25.0,
+   "size": [
+    1920,
+    816
+   ],
+   "camera": "Camera · paper advance",
+   "objects": 450,
+   "markers": 6
+  }
+ ],
+ "images": 449,
+ "packed": 449,
+ "loose": [],
+ "missing": [],
+ "meshes": 449,
+ "materials": 449,
+ "actions": 456
+}

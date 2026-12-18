@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪原 · 第一段对照</title>
+<style>
+*{box-sizing:border-box}body{background:#171a1d;color:#ebedf0;font:15px system-ui;margin:0 auto;max-width:1650px;padding:3vw}header,nav{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 1rem}h1{font:normal 25px Georgia,"SimSun";margin:0}small,p{color:#acb6c2;font-size:14px}.stage{position:relative;width:100%;aspect-ratio:1920/560;overflow:hidden;background:black;touch-action:none;cursor:ew-resize}.stage video{position:absolute;width:100%;top:-45.7142857%;display:block;pointer-events:none}#ref{clip-path:inset(0 50% 0 0)}#line{position:absolute;background:#cf434c;top:0;bottom:0;left:50%;width:2px}#line:after{content:'◀ ▶';white-space:nowrap;position:absolute;top:50%;background:#a02636;font-size:11px;padding:4px 7px;transform:translate(-50%,-50%);border-radius:3px}
+button{border:1px solid #52575c;background:#252a30;color:#ebeef1;padding:.5rem .9rem;border-radius:4px;cursor:pointer}button:hover{background:#485059}button#run{background:#9d2635;border-color:#9d2635}input{accent-color:#be414d;cursor:pointer}#time{width:100%;margin:20px 0}output{font:15px monospace;margin-left:auto}.tags{justify-content:space-between;margin-bottom:.5em}#s{margin-top:1.1em}#s button{background:transparent;border:0;border-bottom:1px solid #495059;border-radius:0;color:#bdc6cd;padding:.4em 0;margin-right:1.3em}#s button:hover{color:white}</style>
+<header><h1>A Necessary Message　/　雪原</h1><small>01　 ·　00:00 – 00:20　 /　 25 fps</small></header>
+<nav class="tags"><small>左　原片</small><small>复刻　右</small></nav>
+<div class="stage" id="stage"><video id="out" preload="auto" src="Snowfield_01.mp4" playsinline></video><video id="ref" preload="auto" src="../A Necessary Message.mp4" muted playsinline></video><div id="line"></div></div>
+<input aria-label="当前帧" type="range" min="0" max="499" value="142" id="time">
+<nav><button id="run">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><button id="og">原片</button><button id="wipe">划像</button><button id="newv">复刻</button><output id="read"></output></nav>
+<nav id="s"><button data-n="0">00　黑场</button><button data-n="100">01　雪原与标题</button><button data-n="236">02　枯树与剑</button><button data-n="365">03　踏雪</button><button data-n="465">04　披风</button></nav>
+<p>拖动画面中的红线调整对照范围。空格播放或暂停，方向键逐帧检查。只显示中间 560 行画面，帧号从 0 开始。</p>
+<script>
+const el=id=>document.getElementById(id), out=el('out'),ref=el('ref'),time=el('time'),run=el('run'),stage=el('stage');
+function split(x){x=Math.max(0,Math.min(100,x));ref.style.clipPath='inset(0 '+(100-x)+'% 0 0)';el('line').style.left=x+'%';el('line').hidden=x==0||x==100}
+function move(e){const r=stage.getBoundingClientRect();split(100*(e.clientX-r.left)/r.width)}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);move(e)};stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))move(e)};
+el('og').onclick=()=>split(100);el('wipe').onclick=()=>split(50);el('newv').onclick=()=>split(0);
+function display(n){time.value=n;el('read').textContent='F '+String(n).padStart(3,'0')+' / 499　'+(n/25).toFixed(2)+' s'}
+function seek(n){out.pause();ref.pause();run.textContent='播放';n=Math.max(0,Math.min(499,n));out.currentTime=ref.currentTime=(n+.25)/25;display(n)}
+function tick(){if(out.paused)return;let n=Math.min(499,Math.floor(out.currentTime*25));display(n);if(Math.abs(ref.currentTime-out.currentTime)>.05&&!ref.seeking)ref.currentTime=out.currentTime;requestAnimationFrame(tick)}
+run.onclick=()=>{if(!out.paused)return seek(+time.value);if(+time.value>=499)seek(0);ref.currentTime=out.currentTime;Promise.all([out.play(),ref.play()]).then(()=>{run.textContent='暂停';tick()}).catch(()=>seek(+time.value))};
+out.onended=()=>seek(499);time.oninput=()=>seek(+time.value);el('prev').onclick=()=>seek(+time.value-1);el('next').onclick=()=>seek(+time.value+1);
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>seek(+b.dataset.n));window.onkeydown=e=>{let b=({Space:'run',ArrowLeft:'prev',ArrowRight:'next'})[e.code];if(b){e.preventDefault();el(b).click()}};
+Promise.all([ref,out].map(v=>new Promise(ok=>{if(v.readyState)ok();else v.onloadedmetadata=ok}))).then(()=>seek(142));
+</script></html>

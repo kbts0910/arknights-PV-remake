@@ -1,0 +1,21 @@
+"""C-023. Sliding negative, scan lines and material shutters."""
+s['view_frame']=7096
+haze('010101')
+section('01    Archive negative • hand-drawn')
+run('film/negative.py')
+photo=group('Evidence carrier')
+first=group('Negative • upper',0,0,15,photo)
+second=group('Negative • lower',0,0,45,photo)
+negprint(first);negprint(second,True)
+visibility(first,(7017,7397));visibility(second,(7383,7383),(7386,7391),(7394,7395),(7398,hi))
+for f,x0,y0,w0,h0,angle in [(7017,1360,205,525,699,.35),(7050,1316,206,522,699,.18),(7096,1253,207,520,699,.06),(7119,1222,207,519,699,.02),(7200,594,204,518,701,-.23),(7202,572,204,518,702,-.23),(7207,551,204,518,702,-.23),(7227,515,203,519,704,-.26),(7267,442,203,523,705,-.33),(7277,433,203,525,706,-.34),(7280,430,203,525,706,-.34),(7374,371,201,525,706,-.35),(7394,341,201,526,706,-.38),(7420,298,200,527,708,-.4),(7438,268,200,528,708,-.46)]:
+ shift(photo,f,x0,y0);size(photo,f,w0/520,h0/700,1);rot(photo,f,z=angle)
+section('02    Evidence tape')
+stain=group('Amber diagonal',0,0,84)
+for f,x in [(7017,1458),(7050,1411),(7096,1359),(7119,1331),(7200,704),(7202,697),(7207,675),(7237,642),(7262,594),(7280,562),(7374,388),(7438,299)]:shift(stain,f,x,162)
+stroke('Separator', [(-16,-32),(174,349)],'e98a0a',14,0,stain)
+orange2=group('Amber diagonal • lower',z=84)
+for f,x in [(7017,1889),(7050,1842),(7096,1796),(7119,1764),(7200,1130),(7207,1104),(7237,1067),(7262,1020),(7280,987),(7374,821),(7438,736)]:shift(orange2,f,x,656)
+stroke('Separator • primary',[(0,0),(-127,303)],'e7800d',14,0,orange2)
+letterbox(162,148)
+run('film/exhibits.py')

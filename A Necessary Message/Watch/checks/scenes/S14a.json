@@ -1,0 +1,26 @@
+{
+ "path": "S14/S14a.blend",
+ "bytes": 62291484,
+ "scenes": [
+  {
+   "name": "XIV · Crossing the glacier",
+   "start": 4895,
+   "end": 5113,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 1605,
+   "markers": 9
+  }
+ ],
+ "images": 1603,
+ "packed": 1603,
+ "loose": [],
+ "missing": [],
+ "meshes": 1604,
+ "materials": 1604,
+ "actions": 1616
+}

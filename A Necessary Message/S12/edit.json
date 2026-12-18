@@ -1,0 +1,38 @@
+{
+ "title": "XII · In the light",
+ "start": 4118,
+ "stop": 4521,
+ "preview": 4375,
+ "layers": [
+  [
+   "01 · Fire",
+   "S12/fire/layers.json",
+   ""
+  ],
+  [
+   "02 · Song",
+   "S12/song/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "4118": "Warm white",
+  "4122": "Sword",
+  "4129": "Kings",
+  "4185": "Approach",
+  "4210": "Iris",
+  "4227": "With",
+  "4229": "Worlds",
+  "4282": "Kingdoms",
+  "4327": "The",
+  "4328": "Song",
+  "4376": "Cross",
+  "4378": "Peace",
+  "4417": "For She Will",
+  "4442": "Sing",
+  "4470": "Copper",
+  "4502": "Sword",
+  "4503": "Flash",
+  "4518": "Ash"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "path": "S13/S13a.blend",
+ "bytes": 520400590,
+ "scenes": [
+  {
+   "name": "XIII · Collapse",
+   "start": 4521,
+   "end": 4713,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 6096,
+   "markers": 10
+  }
+ ],
+ "images": 6094,
+ "packed": 6094,
+ "loose": [],
+ "missing": [],
+ "meshes": 6095,
+ "materials": 6095,
+ "actions": 6094
+}

@@ -1,0 +1,31 @@
+{
+  "title": "IV · The procession",
+  "start": 1327,
+  "stop": 1716,
+  "preview": 1661,
+  "layers": [
+    [
+      "01 · Portrait",
+      "S04/portrait/layers.json",
+      ""
+    ],
+    [
+      "02 · Procession",
+      "S04/spread/layers.json",
+      ""
+    ]
+  ],
+  "cues": {
+    "1327": "Portrait",
+    "1356": "Cold rim",
+    "1390": "Return",
+    "1429": "Earth",
+    "1477": "West",
+    "1530": "East",
+    "1584": "Jump",
+    "1585": "Rises",
+    "1644": "Cut the ink",
+    "1681": "Sky",
+    "1702": "Pull focus"
+  }
+}

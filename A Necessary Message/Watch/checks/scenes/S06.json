@@ -1,0 +1,26 @@
+{
+ "path": "S06/S06.blend",
+ "bytes": 84922232,
+ "scenes": [
+  {
+   "name": "VI · Tomorrow’s song",
+   "start": 2147,
+   "end": 2481,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 1163,
+   "markers": 16
+  }
+ ],
+ "images": 1159,
+ "packed": 1159,
+ "loose": [],
+ "missing": [],
+ "meshes": 1162,
+ "materials": 1162,
+ "actions": 1313
+}

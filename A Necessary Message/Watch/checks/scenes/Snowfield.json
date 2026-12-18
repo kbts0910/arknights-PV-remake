@@ -1,0 +1,26 @@
+{
+ "path": "S01/Snowfield.blend",
+ "bytes": 495084997,
+ "scenes": [
+  {
+   "name": "S01 · Snowfield",
+   "start": 0,
+   "end": 499,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera · 1920 × 1080",
+   "objects": 1972,
+   "markers": 16
+  }
+ ],
+ "images": 1832,
+ "packed": 1832,
+ "loose": [],
+ "missing": [],
+ "meshes": 1966,
+ "materials": 1964,
+ "actions": 3931
+}

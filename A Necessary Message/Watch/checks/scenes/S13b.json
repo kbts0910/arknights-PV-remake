@@ -1,0 +1,26 @@
+{
+ "path": "S13/S13b.blend",
+ "bytes": 277380742,
+ "scenes": [
+  {
+   "name": "XIII · A song beyond the gate",
+   "start": 4714,
+   "end": 4894,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 4771,
+   "markers": 15
+  }
+ ],
+ "images": 4240,
+ "packed": 4240,
+ "loose": [],
+ "missing": [],
+ "meshes": 4770,
+ "materials": 4770,
+ "actions": 5228
+}

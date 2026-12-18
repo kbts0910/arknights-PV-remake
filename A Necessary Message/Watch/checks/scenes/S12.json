@@ -1,0 +1,26 @@
+{
+ "path": "S12/S12.blend",
+ "bytes": 848753849,
+ "scenes": [
+  {
+   "name": "XII · In the light",
+   "start": 4118,
+   "end": 4520,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 5442,
+   "markers": 18
+  }
+ ],
+ "images": 5440,
+ "packed": 5440,
+ "loose": [],
+ "missing": [],
+ "meshes": 5441,
+ "materials": 5441,
+ "actions": 6731
+}

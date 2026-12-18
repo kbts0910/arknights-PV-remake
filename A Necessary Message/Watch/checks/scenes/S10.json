@@ -1,0 +1,26 @@
+{
+ "path": "S10/S10.blend",
+ "bytes": 229692196,
+ "scenes": [
+  {
+   "name": "X · A flight of birds",
+   "start": 3668,
+   "end": 3911,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 5888,
+   "markers": 15
+  }
+ ],
+ "images": 4949,
+ "packed": 4949,
+ "loose": [],
+ "missing": [],
+ "meshes": 5887,
+ "materials": 5887,
+ "actions": 5886
+}

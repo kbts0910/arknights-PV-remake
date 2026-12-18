@@ -1,0 +1,8 @@
+{'ffmpeg_version': '7.1-essentials_build-www.gyan.dev built with gcc 14.2.0 (Rev1, Built by MSYS2 project)', 'codec': 'h264', 'pix_fmt': 'yuv420p(tv, bt709/unknown/unknown, progressive)', 'audio_codec': 'aac', 'fps': 25.0, 'source_size': (1920, 1080), 'size': (1920, 1080), 'rotate': 0, 'duration': 20.01}
+0 500 0.7673 min 429 0.589107
+58 222 0.7073 min 106 0.603066
+222 232 0.7507 min 222 0.721661
+232 352 0.754 min 349 0.706279
+352 408 0.8161 min 407 0.619965
+408 456 0.6408 min 429 0.589107
+456 500 0.8011 min 464 0.741567

@@ -1,0 +1,31 @@
+{
+ "title": "XV · The last light",
+ "start": 5375,
+ "stop": 5821,
+ "preview": 5490,
+ "layers": [
+  [
+   "01 · Evening",
+   "S15/evening/layers.json",
+   ""
+  ],
+  [
+   "02 · Cards",
+   "S15/coda/layers.json",
+   ""
+  ]
+ ],
+ "cues": {
+  "5375": "Afterimage",
+  "5377": "Sun",
+  "5380": "Opening",
+  "5504": "Top matte",
+  "5513": "Low matte",
+  "5574": "Fade",
+  "5625": "Black",
+  "5697": "Games",
+  "5769": "Cut",
+  "5771": "Guidance",
+  "5820": "End"
+ }
+}

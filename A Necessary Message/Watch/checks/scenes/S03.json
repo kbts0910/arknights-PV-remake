@@ -1,0 +1,26 @@
+{
+ "path": "S03/S03.blend",
+ "bytes": 183311820,
+ "scenes": [
+  {
+   "name": "III · A field of crosses",
+   "start": 1097,
+   "end": 1326,
+   "rate": 25.0,
+   "size": [
+    1920,
+    1080
+   ],
+   "camera": "Camera 1920 × 1080",
+   "objects": 1287,
+   "markers": 9
+  }
+ ],
+ "images": 1272,
+ "packed": 1272,
+ "loose": [],
+ "missing": [],
+ "meshes": 1286,
+ "materials": 1284,
+ "actions": 1364
+}
