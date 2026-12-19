@@ -1,6 +1,6 @@
 """Rebuild selected shots and keep the previous deliveries and cut library intact.
-Revision 11 renders only the shots listed in EDITS. Shots revised in 10 are
-read from revision10, every other shot from the cut library.
+Revision 12 renders only the title shots listed in EDITS. Shots revised in 10
+are read from revision10, every other shot from the cut library.
 Bake once with python -m Studio.silklight and python -m S02.raven.register,
 then run python -m Studio.revision render, join, compare and full.
 """
@@ -8,15 +8,15 @@ from .master import CUTSHEET
 from .encode import CACHE, ROOT, WATCH, SOURCE, addaudio, cut, image, part, verify, c, sys
 from .encode import runner, options, working, compare as stack
 
-WORK=CACHE/'revision11'
+WORK=CACHE/'revision12'
 WORK.mkdir(exist_ok=True)
 EDITS=(605,746)
 EARLIER=(CACHE/'revision10',(0,605,746,845,2316,2416,2683))
 TIMES=[0]+CUTSHEET
-OUT=WATCH/'Remake_11.mp4'
-BEFORE=WATCH/'Remake_10.mp4'
-REVIEW=WATCH/'Changes_11.mp4'
-FULL=WATCH/'Full_Comparison_11.mp4'
+OUT=WATCH/'Remake_12.mp4'
+BEFORE=WATCH/'Remake_11.mp4'
+REVIEW=WATCH/'Changes_12.mp4'
+FULL=WATCH/'Full_Comparison_12.mp4'
 
 def frame(n):
  if n>=500:return image(n)
@@ -40,14 +40,14 @@ def compare():
  from PIL import Image,ImageDraw,ImageFont
  font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',28)
  small=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',23)
- shots=[(625,700,60,200,640,'纹样风动与字标'),
-        (700,775,640,180,640,'纹样与剑的位置'),
-        (775,845,1180,300,640,'烧纸纸色与焦边')]
+ shots=[(616,676,40,230,640,'纹样成形与起伏'),
+        (676,746,1060,300,640,'字形稳定与纹样起伏'),
+        (746,800,640,220,640,'点火前后的剑与字形')]
  paths=[]
  for a,b,x,y,size,title in shots:
   band=Image.new('RGB',(1920,168),(23,26,30))
   d=ImageDraw.Draw(band)
-  for j,label in enumerate(['原片','修订 10','修订 11']):
+  for j,label in enumerate(['原片','修订 11','修订 12']):
    left=j*640
    d.rectangle((left+25,23,left+30,55),fill=['#b2c7d8','#bebdc3','#e89776'][j])
    d.text((left+50,38),label,font=font,anchor='lm')
@@ -84,9 +84,9 @@ def compare():
  tmp.replace(REVIEW)
 
 def full():
- # The whole film as in Full_Comparison.mp4: source above, revision 11 below,
+ # The whole film as in Full_Comparison.mp4: source above, revision 12 below,
  # both 1920 x 1080 frames intact with the labels outside them.
- stack(OUT,FULL,0,TIMES[-1],'11',WORK)
+ stack(OUT,FULL,0,TIMES[-1],'12',WORK)
  meta=verify(FULL,TIMES[-1],(1920,2304),deep=True)
  assert meta['audio_codec']=='aac'
 
