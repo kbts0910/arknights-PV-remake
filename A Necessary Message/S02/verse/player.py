@@ -69,25 +69,34 @@ def render(n):
 
 @lru_cache(1)
 def flakes():
- rng=np.random.default_rng(807)
- return rng.uniform(size=(8,320)).astype(np.float32)
+ # A second fall thins out by F920: the source snows hardest while the title
+ # burns away and the strands come in.
+ return np.hstack([np.random.default_rng(k).uniform(size=(8,320)) for k in (807,808)]).astype(np.float32)
 
 def flurries(im,n):
  t=step(n)
  px,py,u,v,phase,size,cycle,depth=flakes()
  phase=phase*6.283
- x=(px*1960-(1.2+u*3.6)*t+17*np.sin(phase+t*.055))%1960-20
- y=(py*856-(2.1+v*4.7)*t+7*np.cos(phase+t*.074))%856-20
+ # The snow falls down and to the left, 12 to 20 pixels a step, and each flake
+ # is drawn out along its path into a faint soft streak of about 6 x 12 pixels
+ # (followed in the source over F855-862 and F1044-1047).
+ vx=-(6.+6.*u);vy=10.+7.*v
+ x=(px*1960+vx*t+9*np.sin(phase+t*.055))%1960-20
+ y=(py*856+vy*t)%856-20
  fade=min(1.,(n-810)/20.,(1097-n)/17.)
- alpha=fade*(.37+.53*depth)*unit(2.*np.sin(phase+t*(.034+.044*cycle)))
+ alpha=fade*(.28+.40*depth)*unit(2.*np.sin(phase+t*(.034+.044*cycle)))
+ alpha[320:]*=float(unit((920-n)/40.))
+ speed=np.hypot(vx,vy);ux,uy=vx/speed,vy/speed
+ across=1.3+2.0*size**3;along=1.8*across+.5
+ d=np.arange(-13,14,dtype=np.float32)
  for j in np.flatnonzero(alpha>.04):
   ix,iy=round(float(x[j])),round(float(y[j]))
-  if not (5<=ix<1915 and 5<=iy<811):continue
-  # Subpixel centres keep very small snow grains moving without flicker.
-  d=np.arange(-5,6,dtype=np.float32)
-  r2=(d+ix-x[j])**2+(.84*(d[:,None]+iy-y[j]))**2
-  a=alpha[j]*np.exp(-.5*r2/(.63+1.03*size[j]**3)**2)
-  patch=im[iy-5:iy+6,ix-5:ix+6]
+  if not (13<=ix<1907 and 13<=iy<803):continue
+  # Subpixel centres keep the flakes moving without flicker.
+  dx=d+ix-x[j];dy=d[:,None]+iy-y[j]
+  r2=((dx*ux[j]+dy*uy[j])/along[j])**2+((dy*ux[j]-dx*uy[j])/across[j])**2
+  a=alpha[j]*np.exp(-.5*r2)
+  patch=im[iy-13:iy+14,ix-13:ix+14]
   patch[:]=u8(patch+(255.-patch)*a[:,:,None])
 def ignite(title,n):
  if n<746:return title

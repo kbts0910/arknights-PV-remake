@@ -1,22 +1,26 @@
 """Rebuild selected shots and keep the previous deliveries and cut library intact.
-Revision 12 renders only the title shots listed in EDITS. Shots revised in 10
-are read from revision10, every other shot from the cut library.
-Bake once with python -m Studio.silklight and python -m S02.raven.register,
+Revision 13 renders only the red silk shots listed in EDITS. The title shot
+revised in 12 is read from revision12, the shots revised in 10 from revision10,
+every other shot from the cut library.
+Bake once with python -m S02.verse.knots, relax and dye, python -m
+S02.verse.ember.trace measure and python -m Studio.silklight verse,
 then run python -m Studio.revision render, join, compare and full.
 """
 from .master import CUTSHEET
 from .encode import CACHE, ROOT, WATCH, SOURCE, addaudio, cut, image, part, verify, c, sys
 from .encode import runner, options, working, compare as stack
 
-WORK=CACHE/'revision12'
+WORK=CACHE/'revision13'
 WORK.mkdir(exist_ok=True)
-EDITS=(605,746)
-EARLIER=(CACHE/'revision10',(0,605,746,845,2316,2416,2683))
+EDITS=(746,845,1097)
+# First match wins.
+EARLIER=((CACHE/'revision12',(605,746)),
+         (CACHE/'revision10',(0,605,746,845,2316,2416,2683)))
 TIMES=[0]+CUTSHEET
-OUT=WATCH/'Remake_12.mp4'
-BEFORE=WATCH/'Remake_11.mp4'
-REVIEW=WATCH/'Changes_12.mp4'
-FULL=WATCH/'Full_Comparison_12.mp4'
+OUT=WATCH/'Remake_13.mp4'
+BEFORE=WATCH/'Remake_12.mp4'
+REVIEW=WATCH/'Changes_13.mp4'
+FULL=WATCH/'Full_Comparison_13.mp4'
 
 def frame(n):
  if n>=500:return image(n)
@@ -29,8 +33,9 @@ def frame(n):
 
 def reel(a,b):
  if a in EDITS:return WORK/part(a,b).name
- folder,shots=EARLIER
- return folder/part(a,b).name if a in shots else part(a,b)
+ for folder,shots in EARLIER:
+  if a in shots:return folder/part(a,b).name
+ return part(a,b)
 
 def join():
  addaudio([(reel(a,b),a,b) for a,b in zip(TIMES,TIMES[1:])],OUT)
@@ -40,14 +45,14 @@ def compare():
  from PIL import Image,ImageDraw,ImageFont
  font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',28)
  small=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',23)
- shots=[(616,676,40,230,640,'纹样成形与起伏'),
-        (676,746,1060,300,640,'字形稳定与纹样起伏'),
-        (746,800,640,220,640,'点火前后的剑与字形')]
+ shots=[(806,856,600,170,640,'33 秒红带明暗与雪粒'),
+        (858,908,560,568,380,'35 秒下方缎带的形状'),
+        (1000,1075,880,150,720,'红绸的光线与颜色')]
  paths=[]
  for a,b,x,y,size,title in shots:
   band=Image.new('RGB',(1920,168),(23,26,30))
   d=ImageDraw.Draw(band)
-  for j,label in enumerate(['原片','修订 11','修订 12']):
+  for j,label in enumerate(['原片','修订 12','修订 13']):
    left=j*640
    d.rectangle((left+25,23,left+30,55),fill=['#b2c7d8','#bebdc3','#e89776'][j])
    d.text((left+50,38),label,font=font,anchor='lm')
@@ -84,9 +89,9 @@ def compare():
  tmp.replace(REVIEW)
 
 def full():
- # The whole film as in Full_Comparison.mp4: source above, revision 12 below,
+ # The whole film as in Full_Comparison.mp4: source above, revision 13 below,
  # both 1920 x 1080 frames intact with the labels outside them.
- stack(OUT,FULL,0,TIMES[-1],'12',WORK)
+ stack(OUT,FULL,0,TIMES[-1],'13',WORK)
  meta=verify(FULL,TIMES[-1],(1920,2304),deep=True)
  assert meta['audio_codec']=='aac'
 

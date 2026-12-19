@@ -3,33 +3,46 @@ from .paint import *
 from .fire import noisy
 def rate():
  # Infer the spatial distribution of the spatter, not the location of its individual flecks.
+ # Count the flecks cell by cell against the ground each kind shows on: dark
+ # ones over paper and dye, light ones over the black ground and dye. Over the
+ # dye they are faint, so a fleck is any isolated pixel 30 levels off its
+ # neighbourhood, not only the ones that stand out from white paper.
  series=[];ts=[]
+ cells=(80,34)
+ def isolated(m):
+  _,label,stats,_=c.connectedComponentsWithStats(m.astype(np.uint8),connectivity=8)
+  keep=(stats[:,4]<=6)&(stats[:,2]<=3)&(stats[:,3]<=3);keep[0]=False
+  return keep[label].astype(np.float32)
  for n in range(808,1114):
   if tick[n]==tick[n-1]:continue
   frame=scan()[n-740]
   gray=c.cvtColor(frame,c.COLOR_BGR2GRAY)
-  median=c.medianBlur(gray,3).astype(np.float32)
+  median=c.medianBlur(gray,5).astype(np.float32)
   minus=median-gray
-  bright=unit((-minus-56)/87)
-  dark=unit((minus-55)/87)
+  seen=np.dstack((median>75,median<185)).astype(np.float32)
+  found=np.dstack((isolated(minus>30),isolated(minus<-30)))*seen
+  count=c.resize(found,cells,interpolation=c.INTER_AREA)
+  area=c.resize(seen,cells,interpolation=c.INTER_AREA)
+  # Where a kind cannot be seen, borrow the share of the cells around it.
+  near=c.GaussianBlur(count,(0,0),2.)/np.maximum(c.GaussianBlur(area,(0,0),2.),.05)
+  share=np.clip(np.where(area>.2,count/np.maximum(area,.2),near),0.,.2)
   # Diffuse the contrast of the paper through the granulation.
   detail=c.absdiff(gray,c.GaussianBlur(gray,(5,5),1.5))
-  h=c.resize(np.dstack((dark,bright,unit(detail.astype(np.float32)/35))), (80,34),interpolation=c.INTER_AREA)
+  h=np.dstack((share,c.resize(unit(detail.astype(np.float32)/35),cells,interpolation=c.INTER_AREA)))
+  # Prevent character outlines from becoming spurious new smoke.
   for j in [0,1,2]:
    d=h[:,:,j]
    m=c.medianBlur(d.copy(),3)
-   d[:]=np.minimum(d,m+.011*(5 if j==2 else 1))
+   d[:]=np.minimum(d,m+(.055 if j==2 else .02))
   h=c.GaussianBlur(h,(0,0),.80)
-  # Prevent character outlines from becoming spurious new smoke.
-  h[:,:,:2]*=unit(h[:,:,:2]/.016)
   h[:,:,2]=np.clip(h[:,:,2]-.03,0,.30)
   series.append(h);ts.append(n)
-  if n%32==0:print(n,h.max(axis=(0,1)),flush=True)
+  if n%32==0:print(n,h.max(axis=(0,1)),h.mean(axis=(0,1)),flush=True)
  d=np.stack(series)
  g=np.stack([np.mean(d[max(0,i-1):i+2],axis=0) for i in range(len(series))])
  density=(.6*d+.4*g)
  np.savez_compressed(D/'drift.npz',mass=density.astype(np.float16),t=ts)
- save(R/'drift.jpg',np.vstack([fit(np.hstack([u8(d[i+j]*1130) for j in range(4)]),2.5) for i in range(0,len(d)-4,20)]))
+ save(R/'drift.jpg',np.vstack([fit(np.hstack([u8(d[i+j]*(2400,2400,1130)) for j in range(4)]),2.5) for i in range(0,len(d)-4,20)]))
 def paper():
  # Crumple shading rolls over the dark background under the red strands.
  box=(320,1404,1920,2318)
@@ -97,17 +110,20 @@ def dust(im,n):
  if n<808 or n>1113:return im
  m,t=dynamics()
  i=min(len(t)-1,max(0,int(np.searchsorted(t,n,side='right')-1)))
- # Three out-of-phase random fields. Dust has its own motion, separate from the lattice.
  d=c.resize(m[i],(1920,816),interpolation=c.INTER_CUBIC)
  neg,pos,texture=c.split(d)
- a,b=grains(i%11)
- b=np.roll(b,(-3*i,7*i),axis=(0,1))
- a=np.roll(a,(-5*i,-11*i),axis=(0,1))
- m=unit((1.74*neg-a)*41.)
- w=unit((1.89*pos+a-1.)*41.)
- p=.83*m+.86*w
- grain=1.45+texture*34.
- offset=(grain*b+w*(198.+13*b)+m*(13.+7*b))
+ # The flecks keep their place on the screen while the strands slide under
+ # them (in the source most flecks are still there in the next frame). Only
+ # the density moves. Each fleck is one pixel, about three quarters black or
+ # half white: grey on the paper and on the black ground, a darker or paler
+ # speck of the same red on the dye. The fine grain stays in motion.
+ a=grains(0)[0]
+ b=np.roll(grains(i%11)[1],(-3*i,7*i),axis=(0,1))
+ m=unit((neg-a)*320.)
+ w=unit((pos+a-1.)*320.)
+ p=.72*m+.55*w
+ grain=.7+texture*15.
+ offset=(grain*b+w*(140.+5*b)+m*(8.+4*b))
  # Screen-space tint. Upper right pigments remain independent from the red atlas.
  a=(1.-p)
  for k in range(3):

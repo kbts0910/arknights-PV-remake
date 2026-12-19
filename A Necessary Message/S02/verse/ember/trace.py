@@ -21,14 +21,18 @@ def measure():
   # Keep the ribbon on the reverse untouched. A flame has a bright
   # yellow core with green above the level of the red dye.
   flame=unit((r-b-45.)/116.)*unit((g-23.)/36.)*unit((14.-abs(d))/7.)
-  ember=unit(np.maximum(flame,unit((r-b-96.)/62.)*unit((g-26.)/40.)))
+  # Red dye seen through the opening is the strand, not char or a flame.
+  # Orange dye stays below the green of the yellow flame core.
+  strand=unit((r-g-48.)/26.)*unit((128.-g)/34.)*unit((r-60.)/40.)
+  flame*=1.-strand
+  ember=unit(np.maximum(flame,unit((r-b-96.)/62.)*unit((g-26.)/40.)*(1.-strand)))
   shade=unit((211.+17*unit(-d/5.)-g)/193.)
   fade=.74+.26*heat
   soot=unit(shade*fade+flame*.63)
   soot=c.GaussianBlur(soot,(3,3),.55)
   weight=select*(.37+.6*unit((18.-abs(d))*.075))*unit((n-747)/8.)
   # Reduce the halo only where the paper is still intact and pale.
-  weight=np.maximum(weight,select*heat*.88)
+  weight=np.maximum(weight,select*heat*.88)*(1.-strand)
   # Byte channels are density, flame and confidence; cut off outside halo.
   fields=u8(np.dstack((soot,ember,weight))*255.)
   fields[fields[:,:,2]<2]=0
