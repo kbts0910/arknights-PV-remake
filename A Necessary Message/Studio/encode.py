@@ -66,7 +66,7 @@ def addaudio(parts,out,start=0):
  assert data['audio_codec']=='aac'
  tmp.replace(out)
 def clock(n):return '%02d:%02d:%02d'%(n//1500,(n//25)%60,n%25)
-def compare(video,out,start,end,tag='08'):
+def compare(video,out,start,end,tag='08',folder=CUTS):
  from PIL import Image,ImageDraw,ImageFont
  fonts='C:/Windows/Fonts/'
  m=ImageFont.truetype(fonts+'msyh.ttc',28)
@@ -78,7 +78,7 @@ def compare(video,out,start,end,tag='08'):
   d.rectangle((42,21,47,50),fill=('#97acb9' if i==0 else '#bd6266'))
   d.text((71,34),title,font=m,anchor='lm',fill='#f2f4f5')
   d.text((1875,34),'A Necessary Message     /     '+clock(start)+' — '+clock(end)+'     ·     25 FPS',font=t,anchor='rm',fill='#bfc6cc')
-  f=CUTS/f'band{start}_{end}_{i}.png';im.save(f);bands.append(f)
+  f=folder/f'band{start}_{end}_{i}.png';im.save(f);bands.append(f)
  tmp=working(out)
  count=end-start
  stack=f'[0:v]trim=end_frame={count},setsar=1,settb=1/25,setpts=N[ref];[1:v]trim=end_frame={count},setsar=1,settb=1/25,setpts=N[rem];[2:v]format=yuv420p,setsar=1,settb=1/25,setpts=N[a];[3:v]format=yuv420p,setsar=1,settb=1/25,setpts=N[b];[a][ref][b][rem]vstack=inputs=4,settb=1/25,setpts=N[v]'

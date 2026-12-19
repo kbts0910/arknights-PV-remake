@@ -2,11 +2,11 @@
 Revision 11 renders only the shots listed in EDITS. Shots revised in 10 are
 read from revision10, every other shot from the cut library.
 Bake once with python -m Studio.silklight and python -m S02.raven.register,
-then run python -m Studio.revision render, join and compare.
+then run python -m Studio.revision render, join, compare and full.
 """
 from .master import CUTSHEET
 from .encode import CACHE, ROOT, WATCH, SOURCE, addaudio, cut, image, part, verify, c, sys
-from .encode import runner, options, working
+from .encode import runner, options, working, compare as stack
 
 WORK=CACHE/'revision11'
 WORK.mkdir(exist_ok=True)
@@ -16,6 +16,7 @@ TIMES=[0]+CUTSHEET
 OUT=WATCH/'Remake_11.mp4'
 BEFORE=WATCH/'Remake_10.mp4'
 REVIEW=WATCH/'Changes_11.mp4'
+FULL=WATCH/'Full_Comparison_11.mp4'
 
 def frame(n):
  if n>=500:return image(n)
@@ -82,6 +83,13 @@ def compare():
  assert meta['audio_codec']=='aac'
  tmp.replace(REVIEW)
 
+def full():
+ # The whole film as in Full_Comparison.mp4: source above, revision 11 below,
+ # both 1920 x 1080 frames intact with the labels outside them.
+ stack(OUT,FULL,0,TIMES[-1],'11',WORK)
+ meta=verify(FULL,TIMES[-1],(1920,2304),deep=True)
+ assert meta['audio_codec']=='aac'
+
 if __name__=='__main__':
  if sys.argv[1]=='render':
   for a in list(map(int,sys.argv[2:])) or EDITS:
@@ -90,4 +98,5 @@ if __name__=='__main__':
    cut(a,b,reel(a,b),frame)
  elif sys.argv[1]=='join':join()
  elif sys.argv[1]=='compare':compare()
+ elif sys.argv[1]=='full':full()
  else:raise ValueError(sys.argv[1])

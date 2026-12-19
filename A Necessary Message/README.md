@@ -1,8 +1,10 @@
 # A Necessary Message　复刻工作版 11
 
-[修订版全片](Watch/Remake_11.mp4)　·　[标题与烧纸对照，9 秒](Watch/Changes_11.mp4)
+[修订版全片](Watch/Remake_11.mp4)　·　[标题与烧纸对照，9 秒](Watch/Changes_11.mp4)　·　[全片上下对照](Watch/Full_Comparison_11.mp4)
 
 对照片从左至右为原片、修订 10、修订 11。上排显示画面，下排放大局部。时间标签对应原片时间。
+
+全片上下对照的版式与 09 版的 `Full_Comparison.mp4` 相同。原片在上，修订 11 在下，两幅 1920 × 1080 画面完整保留，两条 72 像素标签栏在画面外。全片 F0–F5820 按同一帧号对齐，共 232.84 秒，输出 1920 × 2304，声音与修订版全片相同。
 
 | 对照片起点 | 原片时间 | 检查内容 |
 | --- | --- | --- |
@@ -39,6 +41,7 @@ python -m S02.raven.register
 python -m Studio.revision render
 python -m Studio.revision join
 python -m Studio.revision compare
+python -m Studio.revision full
 ```
 
 ## 仍保留的差异
