@@ -24,15 +24,15 @@ def verify(path,count,shape=(1920,1080),deep=False):
  v.release()
  print(path.name,count,shape,round(path.stat().st_size/2**20,1),'MiB',meta['duration'],flush=True)
  return meta
-def cut(start,stop):
- path=part(start,stop);tmp=working(path)
+def cut(start,stop,path=None,render=image):
+ path=path or part(start,stop);tmp=working(path)
  cmd=[FF,'-v','error','-y','-f','rawvideo','-s','1920x1080','-pixel_format','bgr24','-framerate','25','-i','pipe:0','-filter_threads','3','-vf','scale=out_color_matrix=bt709,format=yuv420p',*options(),'-an','-movflags','+faststart',str(tmp)]
  enc=sp.Popen(cmd,stdin=sp.PIPE)
  last=time.monotonic()
  profile=[]
  try:
   for n in range(start,stop):
-   im=image(n)
+   im=render(n)
    assert im.dtype==np.uint8 and im.shape==(1080,1920,3)
    enc.stdin.write(memoryview(np.ascontiguousarray(im)))
    a,b=aperture(n)

@@ -16,6 +16,20 @@ def tex(path):
  rgba=c.imread(str(D/path),c.IMREAD_UNCHANGED)
  assert rgba.shape[2]==4
  return rgba
+@lru_cache(1)
+def title_matte():
+ # The valley wash includes traces of both outer letters and the lower rule.
+ mask=np.zeros((164,292),np.uint8)
+ for box in [(55,39,119,108),(168,35,237,113),(94,110,201,133)]:
+  a,b,d,e=box
+  mask[b:e,a:d]=255
+ alpha=c.GaussianBlur(mask.astype(np.float32)/255.,(0,0),3.)
+ return c.dilate(mask,None,iterations=4),alpha
+def clear_title(out):
+ roi=out[199:363,814:1106]
+ mask,alpha=title_matte()
+ clean=c.inpaint(roi,mask,4,c.INPAINT_NS)
+ c.blendLinear(clean,roi,alpha,1-alpha,roi)
 def paint(n):
  out=np.zeros((560,1920,3),np.uint8)
  for layer in layers:
@@ -26,6 +40,12 @@ def paint(n):
   if a<=.0001:continue
   im=tex(layer['file'])
   h,w=im.shape[:2]
+  if layer['name']=='A06_Title':
+   clear_title(out)
+   size=np.interp(n,[67,100,140,180,220],[1.1,1.06,1.,.95,.88])
+   x+=w*s*(1-size)*.5
+   y+=h*s*(1-size)*.5
+   s*=size
   if not angle or abs(angle[0])<1e-5:
    mat=np.array([[s,0,x],[0,s,y]])
    x0,y0=max(0,int(x)),max(0,int(y))

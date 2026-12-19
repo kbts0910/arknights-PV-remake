@@ -1,4 +1,30 @@
-# A Necessary Message　复刻工作版 09
+# A Necessary Message　复刻工作版 10
+
+[修订版全片](Watch/Remake_10.mp4)　·　[五处修改对照，39 秒](Watch/Changes_10.mp4)
+
+对照片从左至右为原片、复刻 09、修订 10。上排显示画面，下排放大局部。时间标签对应原片时间。
+
+| 对照片起点 | 原片时间 | 检查内容 |
+| --- | --- | --- |
+| 0 秒 | 2–9 秒 | 字标两端的雪地残影与淡出 |
+| 7 秒 | 25–31 秒 | 标题花纹的横向传波与中央剑的位置 |
+| 13 秒 | 31–38 秒 | 燃烧转场、红绸转折与光影变化 |
+| 20 秒 | 38–43 秒 | 暗底上的红绸边缘和白色雪点 |
+| 25 秒 | 95–100 秒 | 靴底接触及两侧雪地的横向移动 |
+| 30 秒 | 106–115 秒 | 绸结、褶皱与高光移动 |
+
+在本目录中运行以下命令可重新生成 10 版。需要本机的原片、09 版成片、分层素材和 `Watch/cuts` 下的未改动分段。第一步从原片计算两段红绸的低分辨率光照数据。新分段放在 `Session08/cache/revision10` 下。
+
+```powershell
+python -m Studio.silklight
+python -m Studio.revision render
+python -m Studio.revision join
+python -m Studio.revision compare
+```
+
+## 09 版交付与审片
+
+以下双全景审片、原分段和 Blender 总剪辑仍对应 09 版。
 
 [全分辨率对照图与交付核对](Watch/Validation.md)
 

@@ -9,5 +9,10 @@ def stack():
 def paint(n,base=None):
  if base is None:base=np.zeros((1080,1920,3),'uint8')
  for o,p in stack().byframe[n]:
-  if p[3]>.0001:draw(base,textures.get(o['file']),p,0)
+  if p[3]<=.0001:continue
+  if o['name'].startswith('Frost_Air_'):
+   from ..ice import surface
+   src=surface(n)
+  else:src=textures.get(o['file'])
+  draw(base,src,p,0)
  return base

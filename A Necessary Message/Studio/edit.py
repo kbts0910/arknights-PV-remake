@@ -31,7 +31,8 @@ def expose(base,n,seq,include=lambda o:True):
 def image(n):
  if 500<=n<605:q=project('S02/cape').render(n)
  elif 605<=n<845:
-  q=project('S02/raven').render(n)
+  from S02.raven.wind import render as title
+  q=title(project('S02/raven'),n)
   if n>=746:
    from S02.verse.player import ignite
    q=ignite(q,n)

@@ -3,9 +3,46 @@ from .grain import dust
 from .fire import noisy
 from .ember.trace import trace as heat_layer
 from Studio.layers import Scene,textures,over,draw
+from Studio.silklight import relight
 from functools import lru_cache
 @lru_cache(None)
-def mesh():return dict(np.load(D/'cloth.npz'))
+def mesh():
+ with np.load(D/'cloth.npz') as data:
+  t=data['t']
+  raw=data['flow'].astype(np.float32)
+ # Reject short-lived bends in material space. A fixed screen-space filter
+ # would lag the upward scroll and soften the turn of each knot.
+ h,w=raw.shape[1:3]
+ y,x=np.indices((h,w),dtype=np.float32)
+ flow=np.empty_like(raw)
+ for i,n in enumerate(t):
+  ids=range(max(0,i-9),min(len(t),i+10))
+  aligned=[]
+  for j in ids:
+   dy=(scroll(n)-scroll(t[j]))*h/816
+   aligned.append(c.remap(raw[j],x,y+dy,c.INTER_LINEAR,borderMode=c.BORDER_REPLICATE))
+  center=np.median(aligned,axis=0)
+  delta=np.clip(aligned-center,-7.,7.)
+  weight=np.exp(-.5*((np.array(ids)-i)/4.)**2)
+  smoothed=center+np.average(delta,axis=0,weights=weight)
+  smoothed=c.GaussianBlur(smoothed,(0,0),1.15)
+  flow[i]=39.*np.tanh(smoothed/44.)
+ return dict(t=t,flow=flow)
+
+@lru_cache(1)
+def pigment(path):
+ # Replace white matte contamination with the nearest sound interior dye.
+ # Extend RGB beyond the alpha edge so subpixel remapping keeps the same hue.
+ atlas=textures.get(path).copy()
+ b,g,r,a=c.split(atlas)
+ inside=c.distanceTransform((a>128).astype('uint8'),c.DIST_L2,3)
+ sound=(inside>4.5)&(b<84)&(c.subtract(r,b)>26)
+ _,labels=c.distanceTransformWithLabels((~sound).astype('uint8'),c.DIST_L2,5,labelType=c.DIST_LABEL_PIXEL)
+ edge=c.dilate(a,None,iterations=3)>0
+ fix=edge&((inside<3.5)|((inside<11)&~sound)|((b>112)&(c.subtract(r,b)<104)))
+ atlas[fix,:3]=atlas[sound,:3][labels[fix]-1]
+ atlas[:,:,3]=c.GaussianBlur(c.erode(a,None),(3,3),.57)
+ return atlas
 def deform(n):
  if n>740 and tick[n]==tick[n-1]:n-=1
  u,v=c.split(c.resize(displacement(n,mesh()),(1920,816),interpolation=c.INTER_CUBIC))
@@ -13,7 +50,8 @@ def deform(n):
 def custom(im,o,p,n):
  if o.get('mesh')!='silk':return False
  u,v=deform(n)
- red=c.remap(textures.get(o['file']),u,v,c.INTER_LINEAR)
+ red=c.remap(pigment(o['file']),u,v,c.INTER_LINEAR)
+ relight(red,n-int(tick[n]==tick[n-1]),'verse')
  over(im,red,p[3])
  return True
 @lru_cache(None)
@@ -25,7 +63,32 @@ def heat():
  return np.load(D/'ignition.npy'),noisy(24,.7,rng)+noisy(6,.33,rng)
 def render(n):
  im=scene().render(n,custom)
- return dust(im,n)
+ im=dust(im,n)
+ if 810<n<1097:flurries(im,n)
+ return im
+
+@lru_cache(1)
+def flakes():
+ rng=np.random.default_rng(807)
+ return rng.uniform(size=(8,320)).astype(np.float32)
+
+def flurries(im,n):
+ t=step(n)
+ px,py,u,v,phase,size,cycle,depth=flakes()
+ phase=phase*6.283
+ x=(px*1960-(1.2+u*3.6)*t+17*np.sin(phase+t*.055))%1960-20
+ y=(py*856-(2.1+v*4.7)*t+7*np.cos(phase+t*.074))%856-20
+ fade=min(1.,(n-810)/20.,(1097-n)/17.)
+ alpha=fade*(.37+.53*depth)*unit(2.*np.sin(phase+t*(.034+.044*cycle)))
+ for j in np.flatnonzero(alpha>.04):
+  ix,iy=round(float(x[j])),round(float(y[j]))
+  if not (5<=ix<1915 and 5<=iy<811):continue
+  # Subpixel centres keep very small snow grains moving without flicker.
+  d=np.arange(-5,6,dtype=np.float32)
+  r2=(d+ix-x[j])**2+(.84*(d[:,None]+iy-y[j]))**2
+  a=alpha[j]*np.exp(-.5*r2/(.63+1.03*size[j]**3)**2)
+  patch=im[iy-5:iy+6,ix-5:ix+6]
+  patch[:]=u8(patch+(255.-patch)*a[:,:,None])
 def ignite(title,n):
  if n<746:return title
  if n>=845:return render(n)

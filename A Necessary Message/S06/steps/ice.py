@@ -53,8 +53,19 @@ def xz(rows,cols=640):
  v,u=np.mgrid[0:816:complex(rows),0:1920:complex(cols)].astype('float32')
  mag=(F*np.sin(level)+(v-CY)*C)/PLANE
  return (u-CX)/mag,(F*C-(v-CY)*np.sin(level))/mag
+@functools.lru_cache(1)
+def steady_track():
+ # Smooth the lateral sway in exposure time, not across duplicate frames.
+ ids=[i for i in range(2394,2482) if step(i)!=step(i-1)]
+ xs=np.array([camera(i)[0] for i in ids])
+ track=gaussian_filter1d(xs,5.,mode='nearest')
+ return dict(zip(map(step,ids),track))
 def relief(n,grain,maps):
  x,y=maps;cx,cy,cz=camera(n)
+ # Retain the foot contact near the soles and damp the wide field of snow.
+ contact=np.exp(-(x/295.)**4)
+ drift=steady_track()[step(n)]
+ cx=drift*.38+(cx-drift*.38)*(.11+.89*contact)
  uvx=x*.5+(840+cx*.5)
  uvy=y*.5+(490+cy*.5)
  r=c.remap(grain,uvx.astype('float32'),uvy.astype('float32'),c.INTER_CUBIC,borderMode=c.BORDER_REFLECT_101)
@@ -67,8 +78,14 @@ def relief(n,grain,maps):
  # Tinted cold and warm contours in the reflection of the cloudy sky.
  tone=np.empty((*r.shape,4),'uint8')
  tone[:,:,:3]=np.where((d<0)[:,:,None],[105,74,39],[199,218,225])
- tone[:,:,3]=u8(abs(d)*2.32)
+ tone[:,:,3]=u8(abs(d)*2.32*(.76+.24*contact))
  return tone
+@functools.lru_cache(1)
+def ice_map():
+ return read(DICE/'Grain.png'),xz(204,480)
+def surface(n):
+ tile=relief(n,*ice_map())
+ return c.copyMakeBorder(tile,1,1,1,1,c.BORDER_REPLICATE)
 def settle():
  refs=[fog(n) for n in timing()]
  grain=noise();save(DICE/'Grain.png',grain)
