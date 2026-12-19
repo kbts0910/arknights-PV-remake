@@ -5,8 +5,8 @@
 | 全局范围 | 内容 | 调整位置 |
 | --- | --- | --- |
 | F500–604 | 风痕、头发、披风和上方墨迹 | [披风说明](cape/README.md) |
-| F605–745 | 纸张、活动遮幅、鸟群和双层片名 | [渡鸦说明](raven/README.md) |
-| F746–844 | 右下点火，片名随纸张烧开 | `verse/fire.py`、`verse/player.py` |
+| F605–745 | 纸张、活动遮幅、鸟群和双层片名 | [渡鸦说明](raven/README.md)、`raven/register.py` |
+| F746–844 | 右下点火，片名随纸张烧开 | `verse/fire.py`、`verse/player.py`、`raven/register.py` |
 | F845–1096 | 红绸、行列、印痕和歌词上卷 | `verse/knots.py`、`verse/relax.py`、`verse/typeset.py` |
 
 ## 改动方法
@@ -40,3 +40,10 @@ python -m Studio.encode part 500 605 746 845 1097
 - [F810](verse/ember/plate_810.jpg)、[F822](verse/ember/plate_822.jpg)、[F829](verse/ember/plate_829.jpg) 自上而下放原片、调整前和调整后。F822 的画心平均通道差由 23.76 降到 18.03，F829 由 19.66 降到 13.65。两侧纹样比原片浅，火星的数量和落点仍有区别。
 
 [复刻成片与本轮 Blender 试渲](review/final_cycles.jpg) 左列为复刻视频，右列为 Cycles 试渲。两列都显示完整画幅。
+
+## 第十一版的片名对位和纸色
+
+- F625–844 的纹样、剑和两行字标仍使用 `raven/layers.json` 的画材、关键帧和停格。`python -m S02.raven.register field` 逐帧比较原片与复刻的墨线和白字，求出平滑位移场：纹样与剑一组，字标一组，每 8 像素一个采样，限幅 14 像素，写入 `raven/register.npz`。第十版的整体风场 `raven/wind.py` 已移除，原文件见提交 `6e543eb`。
+- `python -m S02.raven.register paper` 在去掉剑、字和焦边后的未烧底纸上，按 12 像素网格量取原片和复刻的纸色，写入 `raven/exposure.npz`。合成时只把接近纸色的像素移向原片纸色，暗于墨色的笔画不动。原片点火后底纸从约 177 级提亮到 220 级，第十版停在 197 级左右。
+- 原片火线前方的纹样随燃烧变深。点火前同一区域两版相差不到 3 级，F795–828 时距火线 100 像素内原片深约 25%，400 像素外基本一致。`verse/player.py` 的 `ignite()` 按到火线的距离压暗笔画，自 F765 起在 24 帧内加满，纸面和白字不受影响。
+- 两份 npz 都不进仓库，重出前先运行 `python -m S02.raven.register`。

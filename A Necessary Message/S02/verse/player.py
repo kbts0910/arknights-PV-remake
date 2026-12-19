@@ -102,6 +102,12 @@ def ignite(title,n):
  q=float(unit((n-745)/34.))
  ink=c.LUT(title,u8(np.arange(256)*1.16-35.))
  if n>=746:title=c.blendLinear(ink,title,k*q,1.-k*q)
+ # Strokes ahead of the fire darken with the heat, within about 400 pixels of
+ # the front. Fitted to the source over F780-828; paper and white type keep their tone.
+ front=c.distanceTransform((np.maximum(a,edge[:,:,3]/255.)<.5).astype(np.uint8),c.DIST_L2,5)
+ scorch=.33*float(unit((n-765)/24.))*np.exp(-(np.clip(front-60.,0.,2000.)/250.)**1.5)
+ stroke=title.astype(np.float32)
+ title=u8(stroke*(1.-scorch*unit((200.-stroke[:,:,1])/40.))[...,None])
  im=c.blendLinear(verso,title,a,1.-a)
  over(im,edge)
  return im

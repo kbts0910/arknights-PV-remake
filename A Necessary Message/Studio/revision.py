@@ -1,18 +1,21 @@
-"""Rebuild selected shots and keep the previous delivery and cut library intact.
-Run python -m Studio.silklight once to bake the light fields, followed by
-python -m Studio.revision render, python -m Studio.revision join and
-python -m Studio.revision compare.
+"""Rebuild selected shots and keep the previous deliveries and cut library intact.
+Revision 11 renders only the shots listed in EDITS. Shots revised in 10 are
+read from revision10, every other shot from the cut library.
+Bake once with python -m Studio.silklight and python -m S02.raven.register,
+then run python -m Studio.revision render, join and compare.
 """
 from .master import CUTSHEET
 from .encode import CACHE, ROOT, WATCH, SOURCE, addaudio, cut, image, part, verify, c, sys
 from .encode import runner, options, working
 
-WORK=CACHE/'revision10'
+WORK=CACHE/'revision11'
 WORK.mkdir(exist_ok=True)
-EDITS=(0,605,746,845,2316,2416,2683)
+EDITS=(605,746)
+EARLIER=(CACHE/'revision10',(0,605,746,845,2316,2416,2683))
 TIMES=[0]+CUTSHEET
-OUT=WATCH/'Remake_10.mp4'
-REVIEW=WATCH/'Changes_10.mp4'
+OUT=WATCH/'Remake_11.mp4'
+BEFORE=WATCH/'Remake_10.mp4'
+REVIEW=WATCH/'Changes_11.mp4'
 
 def frame(n):
  if n>=500:return image(n)
@@ -24,7 +27,9 @@ def frame(n):
  return c.copyMakeBorder(roll(n),256,264,0,0,c.BORDER_CONSTANT)
 
 def reel(a,b):
- return WORK/part(a,b).name if a in EDITS else part(a,b)
+ if a in EDITS:return WORK/part(a,b).name
+ folder,shots=EARLIER
+ return folder/part(a,b).name if a in shots else part(a,b)
 
 def join():
  addaudio([(reel(a,b),a,b) for a,b in zip(TIMES,TIMES[1:])],OUT)
@@ -34,17 +39,14 @@ def compare():
  from PIL import Image,ImageDraw,ImageFont
  font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',28)
  small=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',23)
- shots=[(50,225,800,380,320,'片头字标'),
-        (625,775,110,220,640,'标题纹样'),
-        (775,950,510,220,640,'红绸轮廓与光影'),
-        (950,1075,844,220,640,'红绸边缘与细雪'),
-        (2375,2500,242,288,640,'雪地与脚步'),
-        (2650,2875,426,220,640,'绸结与扫光')]
+ shots=[(625,700,60,200,640,'纹样风动与字标'),
+        (700,775,640,180,640,'纹样与剑的位置'),
+        (775,845,1180,300,640,'烧纸纸色与焦边')]
  paths=[]
  for a,b,x,y,size,title in shots:
   band=Image.new('RGB',(1920,168),(23,26,30))
   d=ImageDraw.Draw(band)
-  for j,label in enumerate(['原片','复刻 09','修订 10']):
+  for j,label in enumerate(['原片','修订 10','修订 11']):
    left=j*640
    d.rectangle((left+25,23,left+30,55),fill=['#b2c7d8','#bebdc3','#e89776'][j])
    d.text((left+50,38),label,font=font,anchor='lm')
@@ -54,7 +56,7 @@ def compare():
   band.save(header)
   inputs=[]
   graph=[]
-  for j,src in enumerate((SOURCE,WATCH/'Remake.mp4',OUT)):
+  for j,src in enumerate((SOURCE,BEFORE,OUT)):
    inputs+=['-ss',a/25,'-t',(b-a)/25,'-threads',3,'-i',src]
    graph+=[f'[{j}:v]settb=1/25,setpts=N,split=2[full{j}][roi{j}]',
            f'[full{j}]crop=1920:816:0:132,scale=640:272:flags=lanczos,setsar=1[f{j}]',
